@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 900" fill="none" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <radialGradient id="ralEmerald" cx="30%" cy="20%" r="58%">
+      <stop offset="0%" stop-color="#1d856c" stop-opacity="0.28"/>
+      <stop offset="55%" stop-color="#5fb39e" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#fcfbf7" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="ralIvoryMist" cx="72%" cy="50%" r="52%">
+      <stop offset="0%" stop-color="#8ecab9" stop-opacity="0.22"/>
+      <stop offset="52%" stop-color="#e8d6b3" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#fcfbf7" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="ralHoneyGold" cx="44%" cy="74%" r="48%">
+      <stop offset="0%" stop-color="#e8be74" stop-opacity="0.34"/>
+      <stop offset="50%" stop-color="#d4a454" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#fcfbf7" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="ralSilk1" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#b68028" stop-opacity="0"/>
+      <stop offset="30%" stop-color="#d8a852" stop-opacity="0.26"/>
+      <stop offset="65%" stop-color="#2c8b73" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#76bfac" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="ralSilk2" x1="100%" y1="95%" x2="0%" y2="5%">
+      <stop offset="0%" stop-color="#135d4b" stop-opacity="0"/>
+      <stop offset="35%" stop-color="#2c8b73" stop-opacity="0.22"/>
+      <stop offset="72%" stop-color="#e5bc73" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#b68028" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="ralSoftBlur" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="24"/>
+    </filter>
+    <filter id="ralSilkBlur" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="12"/>
+    </filter>
+  </defs>
+
+  <g filter="url(#ralSoftBlur)">
+    <ellipse cx="135" cy="215" rx="190" ry="220" fill="url(#ralEmerald)"/>
+    <ellipse cx="275" cy="470" rx="185" ry="215" fill="url(#ralIvoryMist)"/>
+    <ellipse cx="170" cy="675" rx="195" ry="200" fill="url(#ralHoneyGold)"/>
+  </g>
+
+  <g filter="url(#ralSilkBlur)">
+    <path d="M-30 830 C 45 700, 310 640, 290 480 C 270 320, 60 270, 120 90 L 210 70 C 145 250, 360 320, 375 495 C 390 665, 115 725, 45 860 Z" fill="url(#ralSilk1)"/>
+    <path d="M390 850 C 310 710, 50 610, 90 440 C 130 270, 340 220, 270 50 L 185 45 C 255 215, 40 285, 15 460 C -10 635, 240 735, 315 880 Z" fill="url(#ralSilk2)"/>
+  </g>
+
+  <path d="M28 815 C 120 675, 315 615, 275 455 C 235 295, 85 245, 155 85" stroke="#135d4b" stroke-opacity="0.16" stroke-width="1.2" fill="none"/>
+  <path d="M350 785 C 250 650, 75 565, 118 405 C 158 255, 310 205, 245 75" stroke="#926226" stroke-opacity="0.20" stroke-width="1.1" fill="none"/>
+</svg>

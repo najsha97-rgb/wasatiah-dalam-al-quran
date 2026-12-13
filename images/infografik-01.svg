@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 680" width="1100" height="680">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#071f17"/>
+      <stop offset="55%" stop-color="#0d3124"/>
+      <stop offset="100%" stop-color="#08241a"/>
+    </linearGradient>
+    <linearGradient id="goldGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#b88e28"/>
+      <stop offset="50%" stop-color="#f3d678"/>
+      <stop offset="100%" stop-color="#b88e28"/>
+    </linearGradient>
+    <pattern id="geoGrid" width="60" height="60" patternUnits="userSpaceOnUse">
+      <path d="M30 0 L60 30 L30 60 L0 30 Z" fill="none" stroke="#d4af37" stroke-opacity="0.06" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <rect width="1100" height="680" rx="20" fill="url(#bgGrad)"/>
+  <rect width="1100" height="680" rx="20" fill="url(#geoGrid)"/>
+  <rect x="18" y="18" width="1064" height="644" rx="16" fill="none" stroke="url(#goldGrad)" stroke-opacity="0.5" stroke-width="1.5"/>
+
+  <rect x="405" y="40" width="290" height="30" rx="15" fill="#174937" stroke="#d4af37" stroke-opacity="0.6"/>
+  <text x="550" y="60" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#f3d678" letter-spacing="1.4">MUKADIMAH · HLM. 1–12</text>
+
+  <text x="550" y="112" text-anchor="middle" dir="rtl" font-family="Amiri, Traditional Arabic, serif" font-size="30" font-weight="700" fill="#f3d678">مُقَدِّمَةُ الْكِتَابِ وَمَنْهَجُ الْبَحْثِ</text>
+  <text x="550" y="152" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="24" font-weight="800" fill="#ffffff">Titik Tolak Tesis: Menghadapi Ekstremisme Melalui Manhaj al-Quran</text>
+  <text x="550" y="184" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="14.5" fill="#b7cfc2">Latar Ilmiah Kitab al-Wasaṭiyyah fī al-Qur’ān al-Karīm (Universiti Islam Omdurman)</text>
+  <line x1="160" y1="202" x2="940" y2="202" stroke="url(#goldGrad)" stroke-opacity="0.4" stroke-width="1.2"/>
+
+  
+  <g>
+    <rect x="60" y="220" width="330" height="225" rx="14" fill="#103628" stroke="#d4af37" stroke-opacity="0.45" stroke-width="1.2"/>
+    <rect x="60" y="220" width="330" height="36" rx="14" fill="#174937"/>
+    <text x="80" y="243" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#f3d678" letter-spacing="0.8">01 · Pendorong Utama</text>
+    <text x="84" y="286" font-family="system-ui, -apple-system, sans-serif" font-size="18" font-weight="700" fill="#fdfaf2">Seruan Ilmu &amp; Dakwah</text>
+    <text x="84" y="318" font-family="system-ui, -apple-system, sans-serif" font-size="13.5" fill="#d7e4dc"><tspan x="84" dy="0">Membina benteng pemikiran umat</tspan><tspan x="84" dy="20">menghadapi dua kutub sesat:</tspan><tspan x="84" dy="20">pelampauan (ghuluw) dan kecuaian</tspan><tspan x="84" dy="20">(jafā’).</tspan></text>
+  </g>
+  <g>
+    <rect x="385" y="220" width="330" height="225" rx="14" fill="#103628" stroke="#d4af37" stroke-opacity="0.45" stroke-width="1.2"/>
+    <rect x="385" y="220" width="330" height="36" rx="14" fill="#174937"/>
+    <text x="405" y="243" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#f3d678" letter-spacing="0.8">02 · Pengakuan Barat</text>
+    <text x="409" y="286" font-family="system-ui, -apple-system, sans-serif" font-size="18" font-weight="700" fill="#fdfaf2">Keadilan Intelektual</text>
+    <text x="409" y="318" font-family="system-ui, -apple-system, sans-serif" font-size="13.5" fill="#d7e4dc"><tspan x="409" dy="0">Pengakuan pengkaji seperti Marcel</tspan><tspan x="409" dy="20">Boisard bahawa konsep pertengahan</tspan><tspan x="409" dy="20">al-Quran menyelamatkan tamadun</tspan><tspan x="409" dy="20">daripada kebinasaan.</tspan></text>
+  </g>
+  <g>
+    <rect x="710" y="220" width="330" height="225" rx="14" fill="#103628" stroke="#d4af37" stroke-opacity="0.45" stroke-width="1.2"/>
+    <rect x="710" y="220" width="330" height="36" rx="14" fill="#174937"/>
+    <text x="730" y="243" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#f3d678" letter-spacing="0.8">03 · Struktur 3 Juzuk</text>
+    <text x="734" y="286" font-family="system-ui, -apple-system, sans-serif" font-size="18" font-weight="700" fill="#fdfaf2">Pemetaan Menyeluruh</text>
+    <text x="734" y="318" font-family="system-ui, -apple-system, sans-serif" font-size="13.5" fill="#d7e4dc"><tspan x="734" dy="0">Juzuk 1 (Definisi &amp; 6 Ciri), Juzuk 2</tspan><tspan x="734" dy="20">(Akidah 6 Rukun Iman), Juzuk 3</tspan><tspan x="734" dy="20">(Ibadah, Akhlak &amp; Syariat).</tspan></text>
+  </g>
+
+  <g>
+    <rect x="60" y="472" width="290" height="128" rx="14" fill="#2c1717" stroke="#e07a5f" stroke-opacity="0.55"/>
+    <text x="205" y="508" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#f4a28c">PELAMPAUAN (GHULUW)</text>
+    <text x="205" y="542" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13.5" fill="#f2d5cd">Mengkafirkan sesama Muslim &amp; menyempit</text>
+    <text x="205" y="564" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13.5" fill="#f2d5cd">kan syariat</text>
+
+    <rect x="380" y="464" width="340" height="144" rx="16" fill="#154734" stroke="#f3d678" stroke-width="2"/>
+    <text x="550" y="506" text-anchor="middle" font-family="system-ui, sans-serif" font-size="15" font-weight="800" fill="#f3d678" letter-spacing="0.8">AL-WASAṬIYYAH</text>
+    <text x="550" y="544" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14.5" font-weight="600" fill="#ffffff">Manhaj adil pilihan Wahyu &amp; Sunnah</text>
+    <text x="550" y="568" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14.5" font-weight="600" fill="#ffffff"></text>
+
+    <rect x="750" y="472" width="290" height="128" rx="14" fill="#2c1717" stroke="#e07a5f" stroke-opacity="0.55"/>
+    <text x="895" y="508" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#f4a28c">KECUAIAN (TAFRĪṬ)</text>
+    <text x="895" y="542" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13.5" fill="#f2d5cd">Meremehkan hukum &amp; mencairkan akidah</text>
+    <text x="895" y="564" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13.5" fill="#f2d5cd"></text>
+
+    <path d="M352 536 L378 536" stroke="#d4af37" stroke-width="2" stroke-dasharray="4 3"/>
+    <path d="M722 536 L748 536" stroke="#d4af37" stroke-width="2" stroke-dasharray="4 3"/>
+  </g>
+
+  <text x="550" y="640" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="#9fc0af">Sumber: Mukadimah (hlm. 1–12) · @Nagieb.SY · Kitab Al-Wasaṭiyyah fī al-Qur’ān al-Karīm</text>
+</svg>

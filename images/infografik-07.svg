@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 680" width="1100" height="680">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#071f17"/>
+      <stop offset="55%" stop-color="#0d3124"/>
+      <stop offset="100%" stop-color="#08241a"/>
+    </linearGradient>
+    <linearGradient id="goldGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#b88e28"/>
+      <stop offset="50%" stop-color="#f3d678"/>
+      <stop offset="100%" stop-color="#b88e28"/>
+    </linearGradient>
+    <pattern id="geoGrid" width="60" height="60" patternUnits="userSpaceOnUse">
+      <path d="M30 0 L60 30 L30 60 L0 30 Z" fill="none" stroke="#d4af37" stroke-opacity="0.06" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <rect width="1100" height="680" rx="20" fill="url(#bgGrad)"/>
+  <rect width="1100" height="680" rx="20" fill="url(#geoGrid)"/>
+  <rect x="18" y="18" width="1064" height="644" rx="16" fill="none" stroke="url(#goldGrad)" stroke-opacity="0.5" stroke-width="1.5"/>
+
+  <rect x="405" y="40" width="290" height="30" rx="15" fill="#174937" stroke="#d4af37" stroke-opacity="0.6"/>
+  <text x="550" y="60" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#f3d678" letter-spacing="1.4">JUZUK 3 · FASAL 2 · HLM. 382–437</text>
+
+  <text x="550" y="112" text-anchor="middle" dir="rtl" font-family="Amiri, Traditional Arabic, serif" font-size="30" font-weight="700" fill="#f3d678">وَسَطِيَّةُ الْقُرْآنِ فِي الْأَخْلَاقِ</text>
+  <text x="550" y="152" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="24" font-weight="800" fill="#ffffff">Senibina Akhlak Qurani &amp; Empat Rukun Akhlak Mulia Ibnu al-Qayyim</text>
+  <text x="550" y="184" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="14.5" fill="#b7cfc2">Pertautan Akhlak dengan Akidah, Teladan Nabawi dan Penyucian Jiwa</text>
+  <line x1="160" y1="202" x2="940" y2="202" stroke="url(#goldGrad)" stroke-opacity="0.4" stroke-width="1.2"/>
+
+  
+  <g>
+    <rect x="60" y="220" width="330" height="225" rx="14" fill="#103628" stroke="#d4af37" stroke-opacity="0.45" stroke-width="1.2"/>
+    <rect x="60" y="220" width="330" height="36" rx="14" fill="#174937"/>
+    <text x="80" y="243" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#f3d678" letter-spacing="0.8">01 · Sifat Akhlak Islam</text>
+    <text x="84" y="286" font-family="system-ui, -apple-system, sans-serif" font-size="18" font-weight="700" fill="#fdfaf2">Syumul &amp; Realistik</text>
+    <text x="84" y="318" font-family="system-ui, -apple-system, sans-serif" font-size="13.5" fill="#d7e4dc"><tspan x="84" dy="0">Merangkumi seluruh sisi hidup</tspan><tspan x="84" dy="20">individu dan negara serta dibina</tspan><tspan x="84" dy="20">sesuai dengan fitrah kekuatan dan</tspan><tspan x="84" dy="20">kelemahan insan.</tspan></text>
+  </g>
+  <g>
+    <rect x="385" y="220" width="330" height="225" rx="14" fill="#103628" stroke="#d4af37" stroke-opacity="0.45" stroke-width="1.2"/>
+    <rect x="385" y="220" width="330" height="36" rx="14" fill="#174937"/>
+    <text x="405" y="243" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#f3d678" letter-spacing="0.8">02 · 4 Rukun Akhlak</text>
+    <text x="409" y="286" font-family="system-ui, -apple-system, sans-serif" font-size="18" font-weight="700" fill="#fdfaf2">Sabar · ‘Iffah · Berani · Adil</text>
+    <text x="409" y="318" font-family="system-ui, -apple-system, sans-serif" font-size="13.5" fill="#d7e4dc"><tspan x="409" dy="0">Setiap budi pekerti mulia lahir</tspan><tspan x="409" dy="20">daripada empat rukun Ibnu al-Qayyim</tspan><tspan x="409" dy="20">dan berdiri di tengah antara dua</tspan><tspan x="409" dy="20">sifat keji.</tspan></text>
+  </g>
+  <g>
+    <rect x="710" y="220" width="330" height="225" rx="14" fill="#103628" stroke="#d4af37" stroke-opacity="0.45" stroke-width="1.2"/>
+    <rect x="710" y="220" width="330" height="36" rx="14" fill="#174937"/>
+    <text x="730" y="243" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#f3d678" letter-spacing="0.8">03 · Teladan &amp; Pengawal</text>
+    <text x="734" y="286" font-family="system-ui, -apple-system, sans-serif" font-size="18" font-weight="700" fill="#fdfaf2">Uswah, Syariah &amp; Masyarakat</text>
+    <text x="734" y="318" font-family="system-ui, -apple-system, sans-serif" font-size="13.5" fill="#d7e4dc"><tspan x="734" dy="0">Dilindungi melalui akidah, hukuman</tspan><tspan x="734" dy="20">syariat, amar makruf masyarakat dan</tspan><tspan x="734" dy="20">kuasa negara bagi membendung</tspan><tspan x="734" dy="20">kezaliman serta ujub.</tspan></text>
+  </g>
+
+  <g>
+    <rect x="60" y="472" width="290" height="128" rx="14" fill="#2c1717" stroke="#e07a5f" stroke-opacity="0.55"/>
+    <text x="205" y="508" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#f4a28c">KEDEKUT / HINA / PENAKUT</text>
+    <text x="205" y="542" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13.5" fill="#f2d5cd">Kelemahan jiwa akibat terpesong daripa</text>
+    <text x="205" y="564" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13.5" fill="#f2d5cd">da pertengahan</text>
+
+    <rect x="380" y="464" width="340" height="144" rx="16" fill="#154734" stroke="#f3d678" stroke-width="2"/>
+    <text x="550" y="506" text-anchor="middle" font-family="system-ui, sans-serif" font-size="15" font-weight="800" fill="#f3d678" letter-spacing="0.8">4 RUKUN AKHLAK MULIA</text>
+    <text x="550" y="544" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14.5" font-weight="600" fill="#ffffff">Pemurah · Tawaduk · Berani · Santun · Malu</text>
+    <text x="550" y="568" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14.5" font-weight="600" fill="#ffffff">· Sabar</text>
+
+    <rect x="750" y="472" width="290" height="128" rx="14" fill="#2c1717" stroke="#e07a5f" stroke-opacity="0.55"/>
+    <text x="895" y="508" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#f4a28c">BOROS / TAKBUR / MELULU</text>
+    <text x="895" y="542" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13.5" fill="#f2d5cd">Kelewahan jiwa akibat melampaui batas </text>
+    <text x="895" y="564" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13.5" fill="#f2d5cd">syarak</text>
+
+    <path d="M352 536 L378 536" stroke="#d4af37" stroke-width="2" stroke-dasharray="4 3"/>
+    <path d="M722 536 L748 536" stroke="#d4af37" stroke-width="2" stroke-dasharray="4 3"/>
+  </g>
+
+  <text x="550" y="640" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="#9fc0af">Sumber: Juzuk 3 Fasal 2 (hlm. 382–437) · @Nagieb.SY · Kitab Al-Wasaṭiyyah fī al-Qur’ān al-Karīm</text>
+</svg>

@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="ms" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light dark" />
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('wasatiah_salabiy_theme');
+        var meta = document.querySelector('meta[name="color-scheme"]');
+        if (saved === 'dark') {
+          if (meta) meta.content = 'dark';
+          document.documentElement.dataset.theme = 'dark';
+        } else if (saved === 'system') {
+          if (meta) meta.content = 'light dark';
+          document.documentElement.dataset.theme = 'system';
+        } else if (saved === 'sepia') {
+          if (meta) meta.content = 'light';
+          document.documentElement.dataset.theme = 'sepia';
+        } else {
+          if (meta) meta.content = 'light';
+          document.documentElement.dataset.theme = 'light';
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <meta name="theme-color" content="#135D4B" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0A3D31" media="(prefers-color-scheme: dark)" />
+  <title>Al-Wasaṭiyyah fī al-Qur’ān al-Karīm | الوسطية في القرآن الكريم</title>
+  <meta name="description" content="Aplikasi Web Progresif (PWA) dwibahasa Arab-Melayu bagi kitab Al-Wasaṭiyyah fī al-Qur’ān al-Karīm karya Dr. ‘Alī Muḥammad Muḥammad al-Ṣallābī (512 halaman)." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Al-Wasaṭiyyah fī al-Qur’ān al-Karīm — Web-PWA" />
+  <meta property="og:description" content="Tiga Juzuk Induk Wasatiah al-Quran: Definisi &amp; Enam Wajah Wasatiah, Wasatiah dalam Akidah, serta Wasatiah dalam Ibadah, Akhlak &amp; Syariat (512 halaman)." />
+  <meta property="og:image" content="./icons/icon-512.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Al-Wasaṭiyyah fī al-Qur’ān al-Karīm — Web-PWA" />
+  <meta name="twitter:description" content="Kitab Al-Wasaṭiyyah fī al-Qur’ān al-Karīm karya Dr. ‘Alī Muḥammad al-Ṣallābī." />
+  <meta name="twitter:image" content="./icons/icon-512.png" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" href="./icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="./icons/icon-192.png" />
+  <link rel="stylesheet" href="./styles.css?v=1_salabiy" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link visually-hidden">Langkau ke kandungan utama</a>
+
+  <!-- Live Scroll Reading Progress Line -->
+  <div id="scrollReadLine" class="scroll-read-line" aria-hidden="true"></div>
+
+  <!-- SVG Icon Sprite Library -->
+  <svg xmlns="http://www.w3.org/2000/svg" class="svg-sprite" aria-hidden="true">
+    <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+    <symbol id="i-bookmark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></symbol>
+    <symbol id="i-monitor" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></symbol>
+    <symbol id="i-scroll" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h12a2 2 0 0 0 2-2v-2H10v2a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v3h4"/><path d="M19 17V5a2 2 0 0 0-2-2H4"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
+    <symbol id="i-print" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect width="12" height="8" x="6" y="14"/></symbol>
+    <symbol id="i-maximize" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></symbol>
+    <symbol id="i-map" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/><line x1="9" y1="3" x2="9" y2="18"/><line x1="15" y1="6" x2="15" y2="21"/></symbol>
+    <symbol id="i-quote" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"/><path d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2h.75c0 2.25.25 4-2.75 4v3c0 1 0 1 1 1z"/></symbol>
+    <symbol id="i-glossary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></symbol>
+    <symbol id="i-volume" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></symbol>
+    <symbol id="i-stop" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="2"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="18" x2="20" y2="18"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></symbol>
+    <symbol id="i-scale" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10"/><path d="M12 3v18"/><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></symbol>
+    <symbol id="i-arrow-r" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+    <symbol id="i-arrow-l" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="4" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+    <symbol id="i-chevron-l" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></symbol>
+    <symbol id="i-chevron-r" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></symbol>
+    <symbol id="i-music" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24" fill="currentColor" stroke="none"><polygon points="6 4 20 12 6 20 6 4"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24" fill="currentColor" stroke="none"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+  </svg>
+
+  <!-- Slim Top PWA Install Strip -->
+  <div id="installStrip" class="install-strip" hidden role="region" aria-label="Pemasangan Aplikasi PWA">
+    <div class="install-strip-inner">
+      <p class="install-strip-text">
+        <strong>Pasang Aplikasi Al-Wasaṭiyyah fī al-Qur’ān al-Karīm</strong> di peranti anda untuk bacaan pantas &amp; akses luar talian.
+      </p>
+      <div class="install-strip-actions">
+        <button id="installAppBtn" class="install-pill-btn" type="button">
+          <svg class="ic ic-sm" aria-hidden="true"><use href="#i-download"/></svg> Pasang
+        </button>
+        <button id="dismissInstallBtn" class="install-close-btn" type="button" aria-label="Tutup jalur pasang">
+          <svg class="ic ic-sm" aria-hidden="true"><use href="#i-close"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Unified Editorial Header -->
+  <header class="topbar">
+    <div class="topbar-corner corner-start" aria-hidden="true"></div>
+    <div class="topbar-corner corner-end" aria-hidden="true"></div>
+    <div class="topbar-inner">
+      <div class="topbar-start">
+        <button id="headerMenuBtn" class="header-menu-btn mobile-only" type="button" aria-label="Buka Menu Kandungan &amp; Navigasi" title="Buka Menu Kandungan (Bab &amp; Subtopik)" aria-expanded="false" aria-controls="readerSidebar">
+          <svg class="ic" aria-hidden="true"><use href="#i-menu"/></svg>
+        </button>
+        <button type="button" class="brand brand-home-btn" id="brandHomeBtn" title="Kembali ke Paparan Utama &amp; Pengenalan" aria-label="Kembali ke Paparan Utama (Home)">
+          <div class="brand-emblem">
+            <img src="./icons/icon-192.png" alt="Logo Al-Wasaṭiyyah fī al-Qur’ān al-Karīm" class="brand-logo" width="38" height="38" />
+          </div>
+          <div class="brand-divider" aria-hidden="true"></div>
+          <div class="brand-text">
+            <span class="brand-title">Wasatiah al-Quran</span>
+            <span class="brand-ar" dir="rtl" lang="ar">الْوَسَطِيَّةُ فِي الْقُرْآنِ الْكَرِيمِ</span>
+          </div>
+        </button>
+      </div>
+
+      <div class="header-nav-shell" id="headerNavShell">
+        <button id="navScrollPrev" class="nav-arrow-btn" type="button" aria-label="Skrol menu ke kiri" disabled>
+          <svg class="ic ic-sm" aria-hidden="true"><use href="#i-chevron-l"/></svg>
+        </button>
+        <nav class="header-nav" id="tabNav" aria-label="Navigasi Utama">
+          <div class="header-nav-list" role="tablist" aria-label="Paparan Utama Aplikasi">
+            <button class="tab-btn active" id="tabBtn-reader" data-tab="reader" role="tab" aria-selected="true" aria-controls="tab-reader" type="button">Pembaca</button>
+            <button class="tab-btn" id="tabBtn-summary" data-tab="summary" role="tab" aria-selected="false" aria-controls="tab-summary" type="button">Ringkasan</button>
+            <button class="tab-btn" id="tabBtn-infographic" data-tab="infographic" role="tab" aria-selected="false" aria-controls="tab-infographic" type="button">Modul &amp; Peta</button>
+            <button class="tab-btn" id="tabBtn-quotes" data-tab="quotes" role="tab" aria-selected="false" aria-controls="tab-quotes" type="button">Mutiara</button>
+            <button class="tab-btn" id="tabBtn-glossary" data-tab="glossary" role="tab" aria-selected="false" aria-controls="tab-glossary" type="button">Glosari</button>
+            <button class="tab-btn has-menu" id="tabBtn-quiz" data-tab="quiz" role="tab" aria-selected="false" aria-controls="tab-quiz" aria-haspopup="menu" aria-expanded="false" type="button">Kuiz <span class="tab-caret" aria-hidden="true">▾</span></button>
+            <button class="tab-btn" id="tabBtn-footnotes" data-tab="footnotes" role="tab" aria-selected="false" aria-controls="tab-footnotes" type="button">Nota &amp; Arkib</button>
+          </div>
+        </nav>
+        <button id="navScrollNext" class="nav-arrow-btn" type="button" aria-label="Skrol menu ke kanan">
+          <svg class="ic ic-sm" aria-hidden="true"><use href="#i-chevron-r"/></svg>
+        </button>
+      </div>
+
+      <div class="topbar-actions">
+        <button id="openSearchBtn" class="btn-circle" type="button" aria-label="Buka Carian Dwibahasa (Ctrl+K)">
+          <svg class="ic" aria-hidden="true"><use href="#i-search"/></svg>
+        </button>
+        <button id="openBookmarksBtn" class="btn-icon" type="button" aria-label="Buka Penanda Halaman">
+          <svg class="ic" aria-hidden="true"><use href="#i-bookmark"/></svg>
+          <span id="bookmarkBadge" class="badge-pill">0</span>
+        </button>
+        <div class="font-controls hide-sm" role="group" aria-label="Saiz Fon Pembaca">
+          <button id="fontDecBtn" class="btn-icon" type="button" aria-label="Kecilkan Saiz Tulisan">A−</button>
+          <button id="fontIncBtn" class="btn-icon" type="button" aria-label="Besarkan Saiz Tulisan">A+</button>
+        </div>
+        <div class="theme-switcher" role="group" aria-label="Pilih Tema Paparan">
+          <button class="theme-btn" data-theme="system" type="button" aria-label="Tema Sistem" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-monitor"/></svg></button>
+          <button class="theme-btn" data-theme="light" type="button" aria-label="Tema Terang" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-sun"/></svg></button>
+          <button class="theme-btn" data-theme="sepia" type="button" aria-label="Tema Sepia" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-scroll"/></svg></button>
+          <button class="theme-btn" data-theme="dark" type="button" aria-label="Tema Malam" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-moon"/></svg></button>
+        </div>
+        <button id="openPeradabanBtn" class="btn-cta-gold" type="button" aria-label="Buka Sumbangan Utama kepada UM, KN dan PBI">
+          <svg class="ic ic-sm" aria-hidden="true"><use href="#i-globe"/></svg>
+          <span>UM · KN · PBI</span>
+        </button>
+        <button id="openTranslitBtn" class="btn-cta-gold btn-translit-pill" type="button" title="Panduan Kaedah Transliterasi Arab–Rumi Aplikasi" aria-label="Buka Kaedah Transliterasi Arab–Rumi">
+          <svg class="ic ic-sm" aria-hidden="true"><use href="#i-glossary"/></svg>
+          <span>Transliterasi</span>
+        </button>
+        <button id="focusModeBtn" class="btn-cta-emerald" type="button" aria-pressed="false" aria-label="Togol Mod Fokus Pembaca (Kekunci F)">
+          <svg class="ic" aria-hidden="true"><use href="#i-maximize"/></svg>
+          <span class="hide-md">Mod Fokus</span>
+        </button>
+        <button id="printBtn" class="btn-circle hide-md" type="button" aria-label="Cetak Paparan Semasa">
+          <svg class="ic" aria-hidden="true"><use href="#i-print"/></svg>
+        </button>
+      </div>
+    </div>
+    <div id="quizNavMenu" class="quiz-nav-menu" role="menu" aria-label="Pilih Set Kuiz Mengikut Bahagian" hidden></div>
+    <div id="musicBoxBar" class="music-strip" role="region" aria-label="Pemain Latar Kotak Muzik Nasyid">
+      <div class="music-strip-inner">
+        <div class="music-brand">
+          <svg class="ic ic-sm" aria-hidden="true"><use href="#i-music"/></svg>
+          <span class="music-title">Kotak Muzik Nasyid</span>
+          <span class="music-viz" id="musicViz" aria-hidden="true">
+            <span></span><span></span><span></span><span></span>
+          </span>
+        </div>
+        <div class="music-controls">
+          <button id="musicToggleBtn" class="music-play-btn" type="button">
+            <svg class="ic ic-sm" aria-hidden="true"><use href="#i-play"/></svg>
+            <span>Mainkan</span>
+          </button>
+          <label for="musicTrackSelect" class="visually-hidden">Pilih Alunan Maqam Nasyid</label>
+          <select id="musicTrackSelect" class="music-select">
+            <option value="0">1. Alunan Ḥijāz Syahdu</option>
+            <option value="1">2. Alunan Bayyātī Tenang</option>
+            <option value="2">3. Alunan Nahāwand Damai</option>
+            <option value="3">4. 📖 Surah al-Baqarah (25m · Mishary al-Afasy)</option>
+            <option value="4">5. 🎵 Lau Kāna Bainanā al-Ḥabīb</option>
+            <option value="5">6. 🪈 Yā Ḥabībal Qalbī (Flute)</option>
+          </select>
+          <label for="musicVolRange" class="visually-hidden">Kelantangan Kotak Muzik</label>
+          <input id="musicVolRange" class="music-vol" type="range" min="0" max="100" value="38" title="Kelantangan Muzik Latar" />
+          <span id="musicStatusText" class="music-status">Sedia · Luar talian</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <p id="appStatusLive" class="visually-hidden" role="status" aria-live="polite"></p>
+
+  <!-- Editorial Hero + Floating Overlapping Section Dock -->
+  <section class="hero-wrap" id="heroMasthead" aria-label="Pengenalan Buku">
+    <div class="hero">
+      <div class="hero-photo-bg" aria-hidden="true"></div>
+      <div class="hero-geo-bg" aria-hidden="true"></div>
+      <div class="hero-inner hero-grid">
+        <div class="hero-main">
+          <div class="hero-kicker-row">
+            <span class="hero-kicker">Ummatan Wasaṭā · <span dir="rtl" lang="ar">وَكَذَٰلِكَ جَعَلْنَاكُمْ أُمَّةً وَسَطًا</span></span>
+            <button id="toggleHeroCompactBtn" class="hero-collapse-btn" type="button" aria-expanded="true">Lipat Pengenalan</button>
+            <button id="heroMotionToggleBtn" class="hero-collapse-btn" type="button">Jeda Gerak</button>
+          </div>
+          <div class="hero-title-row">
+            <h1 class="hero-title">
+              <span style="white-space:nowrap">Al-Wasaṭiyyah</span> fī <span style="white-space:nowrap">al-Qur’ān al-Karīm</span>
+              <span class="hero-title-accent">(Wasatiah Dalam al-Quran).</span>
+            </h1>
+            <div class="medallion-arch" aria-hidden="true">
+              <svg viewBox="0 0 220 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M25 140 V78 C25 38 62 14 110 14 C158 14 195 38 195 78 V140" stroke="currentColor" stroke-width="1.6" stroke-opacity="0.35"/>
+                <path d="M40 140 V82 C40 48 70 28 110 28 C150 28 180 48 180 82 V140" stroke="#B68028" stroke-width="1.4" stroke-opacity="0.5"/>
+                <!-- Al-Mizan (Scales of Balance & Wasatiyyah) -->
+                <line x1="110" y1="36" x2="110" y2="116" stroke="#B68028" stroke-width="2.2" stroke-linecap="round"/>
+                <line x1="72" y1="54" x2="148" y2="54" stroke="#176A54" stroke-width="2.2" stroke-linecap="round"/>
+                <circle cx="110" cy="40" r="4" fill="#F5D78E" stroke="#B68028" stroke-width="1.4"/>
+                <path d="M72 54 L60 82 H84 Z" fill="#F5D78E" fill-opacity="0.45" stroke="#B68028" stroke-width="1.4"/>
+                <path d="M148 54 L136 82 H160 Z" fill="#F5D78E" fill-opacity="0.45" stroke="#B68028" stroke-width="1.4"/>
+                <path d="M84 116 H136" stroke="#B68028" stroke-width="2.2" stroke-linecap="round"/>
+                <path d="M68 128 Q110 120 152 128" stroke="#176A54" stroke-width="1.6" stroke-opacity="0.8" stroke-linecap="round"/>
+              </svg>
+            </div>
+          </div>
+          <div class="hero-accent-rule" aria-hidden="true"></div>
+          <p class="hero-ar" dir="rtl" lang="ar">الْوَسَطِيَّةُ فِي الْقُرْآنِ الْكَرِيمِ — الدُّكْتُور عَلِيّ مُحَمَّد الصَّلَّابِي</p>
+          <p class="hero-subtitle">Karya Dr. ‘Alī Muḥammad Muḥammad al-Ṣallābī (512 halaman) — kajian komprehensif tiga juzuk induk mengenai definisi dan ciri-ciri wasatiah al-Quran, wasatiah dalam akidah Islam, serta wasatiah dalam ibadah, akhlak dan tasyri‘.</p>
+
+          <div class="hero-cta-row">
+            <button type="button" class="hero-gold-btn" id="heroStartReadBtn">
+              Terokai Kandungan <svg class="ic" aria-hidden="true"><use href="#i-arrow-r"/></svg>
+            </button>
+            <button type="button" class="hero-outline-btn" id="heroSummaryBtn">
+              Ringkasan &amp; Rumusan Bab
+            </button>
+            <button type="button" class="hero-peradaban-btn" id="heroPeradabanBtn">
+              <svg class="ic ic-sm" aria-hidden="true"><use href="#i-globe"/></svg> Sumbangan UM · KN · PBI
+            </button>
+            <button type="button" class="hero-outline-btn" id="heroScholarsBtn">
+              <svg class="ic ic-sm" aria-hidden="true"><use href="#i-users"/></svg> Tokoh Ulama Rujukan
+            </button>
+            <button type="button" class="hero-outline-btn" id="heroTranslitBtn">
+              <svg class="ic ic-sm" aria-hidden="true"><use href="#i-glossary"/></svg> Kaedah Transliterasi
+            </button>
+            <span class="hero-credit-pill">Susunan Web-PWA: <strong>@Nagieb.SY</strong></span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-compact-strip" id="heroCompactStrip">
+      <span class="hcs-title"><strong>Al-Wasaṭiyyah fī al-Qur’ān al-Karīm</strong> — <span dir="rtl" lang="ar">الْوَسَطِيَّةُ فِي الْقُرْآنِ الْكَرِيمِ</span></span>
+      <button id="expandHeroBtn" class="hero-reopen-btn" type="button" aria-label="Buka Semula Pengenalan Buku">Papar Frontpage Pengenalan ▾</button>
+    </div>
+
+    <!-- Floating Bottom Dock (9 Bahagian) -->
+    <div class="floating-dock-shell">
+      <div class="floating-dock" id="floatingDock" role="region" aria-label="Pintasan 9 Bahagian Kitab">
+        <div class="dock-lead">
+          <div class="dock-lead-geo" aria-hidden="true"></div>
+          <div class="dock-lead-main">
+            <div class="dock-lead-icon" aria-hidden="true">
+              <svg class="ic ic-lg"><use href="#i-scale"/></svg>
+            </div>
+            <div class="dock-lead-text">
+              <strong>Wasatiah al-Quran</strong>
+              <span>512 Hlm. · 89 Subtopik</span>
+            </div>
+          </div>
+          <div class="dock-session" aria-label="Ringkasan Sesi Bacaan">
+            <div class="session-label">Subtopik Aktif Terkini</div>
+            <div id="heroActiveTitle" class="session-title">0.0 · Pengenalan &amp; Hādzā al-Kitāb</div>
+            <div class="session-prog-row">
+              <span>Kemajuan Bacaan</span>
+              <strong id="progressText">0 / 89 Subtopik (0%)</strong>
+            </div>
+            <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="89" aria-valuenow="0" aria-label="Kemajuan bacaan subtopik" id="readingProgressBar">
+              <div id="progressFill" class="progress-fill" style="width: 0%;"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="dock-tiles" id="dockTiles" role="group" aria-label="Pilih Bahagian Kitab">
+          <button class="dock-tile active" data-section="mukadimah" type="button">
+            <span class="dt-name">Mukadimah</span>
+            <span class="dt-count">2 <small>subtopik</small></span>
+            <span class="dt-pages">hlm. 1–12</span>
+            <span class="dt-badge">Aktif</span>
+          </button>
+          <button class="dock-tile" data-section="j1b1" type="button">
+            <span class="dt-name">J1 · Bab 1</span>
+            <span class="dt-count">7 <small>subtopik</small></span>
+            <span class="dt-pages">hlm. 13–56</span>
+            <span class="dt-badge">Aktif</span>
+          </button>
+          <button class="dock-tile" data-section="j1b2" type="button">
+            <span class="dt-name">J1 · Bab 2</span>
+            <span class="dt-count">19 <small>subtopik</small></span>
+            <span class="dt-pages">hlm. 57–158</span>
+            <span class="dt-badge">Aktif</span>
+          </button>
+          <button class="dock-tile" data-section="j2a" type="button">
+            <span class="dt-name">J2 · Akidah I</span>
+            <span class="dt-count">14 <small>subtopik</small></span>
+            <span class="dt-pages">hlm. 159–256</span>
+            <span class="dt-badge">Aktif</span>
+          </button>
+          <button class="dock-tile" data-section="j2b" type="button">
+            <span class="dt-name">J2 · Akidah II</span>
+            <span class="dt-count">17 <small>subtopik</small></span>
+            <span class="dt-pages">hlm. 257–328</span>
+            <span class="dt-badge">Aktif</span>
+          </button>
+          <button class="dock-tile" data-section="j3a" type="button">
+            <span class="dt-name">J3 · Ibadah</span>
+            <span class="dt-count">9 <small>subtopik</small></span>
+            <span class="dt-pages">hlm. 329–381</span>
+            <span class="dt-badge">Aktif</span>
+          </button>
+          <button class="dock-tile" data-section="j3b" type="button">
+            <span class="dt-name">J3 · Akhlak</span>
+            <span class="dt-count">10 <small>subtopik</small></span>
+            <span class="dt-pages">hlm. 382–437</span>
+            <span class="dt-badge">Aktif</span>
+          </button>
+          <button class="dock-tile" data-section="j3c" type="button">
+            <span class="dt-name">J3 · Syariat</span>
+            <span class="dt-count">10 <small>subtopik</small></span>
+            <span class="dt-pages">hlm. 438–494</span>
+            <span class="dt-badge">Aktif</span>
+          </button>
+          <button class="dock-tile" data-section="rujukan" type="button">
+            <span class="dt-name">Sumber</span>
+            <span class="dt-count">1 <small>subtopik</small></span>
+            <span class="dt-pages">hlm. 495–506</span>
+            <span class="dt-badge">Aktif</span>
+          </button>
+        </div>
+
+        <button id="dockShowAllBtn" class="dock-all-btn" data-section="all" type="button">
+          <svg class="ic ic-sm" aria-hidden="true"><use href="#i-calendar"/></svg> Semua (89)
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Workspace -->
+  <main class="main-container" id="main-content" tabindex="-1">
+    <!-- TAB 1: READER -->
+    <section id="tab-reader" class="tab-panel active" role="tabpanel" aria-labelledby="tabBtn-reader">
+      <div class="reader-toolbar">
+        <div class="section-switcher" id="sectionSwitcher" role="group" aria-label="Penapis Bahagian">
+          <button class="ris-btn active" data-section="all" type="button">Semua</button>
+          <button class="ris-btn" data-section="mukadimah" type="button"><span class="dot-ind s1"></span>Mukadimah</button>
+          <button class="ris-btn" data-section="j1b1" type="button"><span class="dot-ind s2"></span>J1B1: Definisi &amp; Asas</button>
+          <button class="ris-btn" data-section="j1b2" type="button"><span class="dot-ind s3"></span>J1B2: Ciri Wasatiah</button>
+          <button class="ris-btn" data-section="j2a" type="button"><span class="dot-ind s4"></span>J2A: Tauhid &amp; Rasul</button>
+          <button class="ris-btn" data-section="j2b" type="button"><span class="dot-ind s5"></span>J2B: Akhirat &amp; Qadar</button>
+          <button class="ris-btn" data-section="j3a" type="button"><span class="dot-ind s6"></span>J3A: Ibadah</button>
+          <button class="ris-btn" data-section="j3b" type="button"><span class="dot-ind s7"></span>J3B: Akhlak</button>
+          <button class="ris-btn" data-section="j3c" type="button"><span class="dot-ind s8"></span>J3C: Syariat</button>
+          <button class="ris-btn" data-section="rujukan" type="button"><span class="dot-ind s9"></span>Rujukan</button>
+        </div>
+
+        <div class="reader-controls">
+          <button id="toggleSidebarBtn" class="ctrl-btn mobile-only" type="button" aria-expanded="false" aria-controls="readerSidebar">
+            <svg class="ic" aria-hidden="true"><use href="#i-menu"/></svg> Senarai Bab
+          </button>
+
+          <div class="seg-group" id="viewScopeToggle" role="group" aria-label="Mod Paparan Subtopik">
+            <button class="seg-btn active" data-scope="single" type="button">Satu Subtopik</button>
+            <button class="seg-btn" data-scope="chapter" type="button">Penuh Bab</button>
+          </div>
+
+          <div class="seg-group" id="langModeToggle" role="group" aria-label="Mod Bahasa">
+            <button class="seg-btn active" data-lang="parallel" type="button">Selari</button>
+            <button class="seg-btn" data-lang="arabic" type="button">Arab</button>
+            <button class="seg-btn" data-lang="malay" type="button">Melayu</button>
+          </div>
+
+          <button id="tashkilBtn" class="ctrl-btn active" type="button" aria-pressed="true">Tasykil: HIDUP</button>
+          <button id="toggleAllIntisariBtn" class="ctrl-btn" type="button" aria-pressed="false" title="Papar atau tutup Intisari pada semua subtopik">Intisari: TUTUP</button>
+          <button id="openChapterSummaryBtn" class="btn-cta-gold" type="button" aria-label="Buka Rumusan Umum Bab Semasa">
+            <svg class="ic ic-sm" aria-hidden="true"><use href="#i-file"/></svg> Rumusan Bab
+          </button>
+          <button id="ttsChapterBtn" class="ctrl-btn tts-main-btn" type="button" aria-label="Dengar Bacaan Teks Arab">
+            <svg class="ic" aria-hidden="true"><use href="#i-volume"/></svg> Dengar Arab
+          </button>
+        </div>
+      </div>
+
+      <!-- Arabic TTS Voice Bar -->
+      <div id="arVoiceBar" class="ar-voice-bar">
+        <div class="ar-voice-left">
+          <label class="voice-label" for="arVoiceSelect"><svg class="ic" aria-hidden="true"><use href="#i-volume"/></svg> Suara Arab:</label>
+          <select id="arVoiceSelect" class="voice-select"></select>
+          <div class="speed-pills" role="group" aria-label="Kelajuan Bacaan">
+            <button class="speed-btn" data-rate="0.85" type="button">0.85x</button>
+            <button class="speed-btn active" data-rate="0.95" type="button">0.95x</button>
+            <button class="speed-btn" data-rate="1.1" type="button">1.1x</button>
+          </div>
+        </div>
+        <div class="ar-voice-right">
+          <span id="ttsStatusText" class="tts-status">Sedia membaca teks Arab</span>
+          <button id="ttsStopBtn" class="ctrl-btn danger hidden" type="button"><svg class="ic" aria-hidden="true"><use href="#i-stop"/></svg> Henti</button>
+        </div>
+      </div>
+
+      <div class="reader-layout">
+        <div id="readerRailAmbient" class="reader-rail-ambient" aria-hidden="true">
+          <div class="rail-aura-layer rail-aura-silk"></div>
+          <div class="rail-aura-layer rail-aura-shamsah"></div>
+        </div>
+        <button id="railMotionToggleBtn" class="rail-motion-toggle" type="button" title="Jeda atau mainkan gerakan latar menu yang lembut">
+          <svg class="ic ic-sm" aria-hidden="true"><use href="#i-pause"/></svg>
+          <span>Jeda Latar</span>
+        </button>
+
+        <!-- Sidebar / Mobile & Tablet Drawer -->
+        <aside id="readerSidebar" class="reader-sidebar" aria-label="Isi Kandungan Fihris">
+          <div class="drawer-title-bar drawer-mobile-only">
+            <div class="drawer-brand-mini">
+              <img src="./icons/icon-192.png" alt="" class="drawer-brand-logo" width="28" height="28" />
+              <div>
+                <div class="drawer-title-main">Menu &amp; Fihris</div>
+                <div class="drawer-title-sub">Wasatiah al-Quran · 9 Bahagian</div>
+              </div>
+            </div>
+            <button id="closeSidebarBtn" class="ctrl-btn drawer-close-btn mobile-only" type="button" aria-label="Tutup Menu Kandungan"><svg class="ic" aria-hidden="true"><use href="#i-close"/></svg></button>
+          </div>
+          <nav class="drawer-nav-tabs drawer-mobile-only" aria-label="Navigasi Pantas Modul">
+            <button type="button" class="drawer-tab-btn active" data-tab="reader" aria-current="page">Pembaca</button>
+            <button type="button" class="drawer-tab-btn" data-tab="summary">Ringkasan</button>
+            <button type="button" class="drawer-tab-btn" data-tab="infographic">Modul &amp; Peta</button>
+            <button type="button" class="drawer-tab-btn" data-tab="quotes">Mutiara</button>
+            <button type="button" class="drawer-tab-btn" data-tab="glossary">Glosari</button>
+            <button type="button" class="drawer-tab-btn" data-tab="quiz">Kuiz</button>
+            <button type="button" class="drawer-tab-btn" data-tab="footnotes">Nota &amp; Arkib</button>
+          </nav>
+          <div class="sidebar-header">
+            <search class="sidebar-search-wrap">
+              <label for="sidebarSearch" class="visually-hidden">Tapis tajuk subtopik</label>
+              <input id="sidebarSearch" type="search" class="sidebar-search" placeholder="Tapis tajuk atau hlm..." />
+            </search>
+          </div>
+          <div id="sidebarTree" class="sidebar-tree"></div>
+        </aside>
+        <div id="sidebarBackdrop" class="sidebar-backdrop hidden" aria-hidden="true"></div>
+
+        <!-- Reader Content Surface -->
+        <article class="reader-article" id="readerArticle">
+          <div id="readerContent" class="reader-content"></div>
+
+          <footer class="reader-nav-footer">
+            <button id="prevSubBtn" class="nav-sub-btn" type="button"><svg class="ic" aria-hidden="true"><use href="#i-arrow-l"/></svg> Subtopik Sebelum</button>
+            <div class="reader-footer-actions">
+              <button id="bookmarkSubBtn" class="ctrl-btn" type="button"><svg class="ic" aria-hidden="true"><use href="#i-bookmark"/></svg> Tanda</button>
+              <button id="markReadBtn" class="ctrl-btn primary" type="button"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg> Tandakan Selesai</button>
+              <button id="footerHomeBtn" class="ctrl-btn" type="button" title="Kembali ke Paparan Utama &amp; Frontpage" aria-label="Kembali ke Paparan Utama (Home)"><svg class="ic" aria-hidden="true"><use href="#i-home"/></svg> Home</button>
+            </div>
+            <button id="nextSubBtn" class="nav-sub-btn" type="button">Subtopik Seterus <svg class="ic" aria-hidden="true"><use href="#i-arrow-r"/></svg></button>
+          </footer>
+        </article>
+      </div>
+    </section>
+
+    <!-- TAB 2: SUMMARY -->
+    <section id="tab-summary" class="tab-panel" role="tabpanel" aria-labelledby="tabBtn-summary">
+      <div class="panel-header">
+        <div>
+          <h2>Ringkasan Umum Bab &amp; Intisari Subtopik</h2>
+          <p class="panel-desc">Tinjau Rumusan Umum bagi kesemua 9 bahagian (<em>Mukadimah</em>, <em>Juzuk 1–3</em> hingga <em>Bibliografi Sumber</em>) serta intisari 89 subtopik mengikut fihris.</p>
+        </div>
+        <div class="filter-controls">
+          <label for="summaryFilterSelect" class="visually-hidden">Tapis Ringkasan</label>
+          <select id="summaryFilterSelect" class="filter-select"></select>
+        </div>
+      </div>
+      <div id="summaryQuickPills" class="summary-pills-row" role="group" aria-label="Pintasan Penapis Ringkasan Bab"></div>
+      <div id="summaryContainer"></div>
+      <footer id="summaryFooterNav" class="panel-footer-nav">
+        <button type="button" class="ctrl-btn panel-home-btn" data-home-frontpage="true" title="Kembali ke Paparan Utama &amp; Frontpage Pengenalan" aria-label="Kembali ke Paparan Utama (Home)">
+          <svg class="ic" aria-hidden="true"><use href="#i-home"/></svg> Home
+        </button>
+      </footer>
+    </section>
+
+    <!-- TAB 3: INFOGRAPHICS & MODULES -->
+    <section id="tab-infographic" class="tab-panel" role="tabpanel" aria-labelledby="tabBtn-infographic">
+      <div class="panel-header">
+        <div>
+          <h2>Peta Konsep, Infografik &amp; 9 Modul Bahagian</h2>
+          <p class="panel-desc">Akses pantas ke sembilan bahagian utama dalam kitab <em>Al-Wasaṭiyyah fī al-Qur’ān al-Karīm</em>.</p>
+        </div>
+      </div>
+      <h3 class="sub-section-title">Sembilan (9) Modul Bahagian Kitab</h3>
+      <div id="modulesGrid" class="modules-grid"></div>
+      <h3 class="sub-section-title posters-heading">Galeri Poster Infografik</h3>
+      <div id="postersGrid" class="posters-grid"></div>
+      <footer class="panel-footer-nav">
+        <button type="button" class="ctrl-btn panel-home-btn" data-home-frontpage="true" title="Kembali ke Paparan Utama &amp; Frontpage Pengenalan" aria-label="Kembali ke Paparan Utama (Home)">
+          <svg class="ic" aria-hidden="true"><use href="#i-home"/></svg> Home
+        </button>
+      </footer>
+    </section>
+
+    <!-- TAB 4: QUOTES -->
+    <section id="tab-quotes" class="tab-panel" role="tabpanel" aria-labelledby="tabBtn-quotes">
+      <div class="panel-header">
+        <div>
+          <h2>Mutiara Kata Hikmah Dwibahasa</h2>
+          <p class="panel-desc">Himpunan petikan bernas Dr. ‘Alī Muḥammad al-Ṣallābī daripada kitab <em>Al-Wasaṭiyyah fī al-Qur’ān al-Karīm</em>.</p>
+        </div>
+        <search class="filter-controls">
+          <label for="quoteSearchInput" class="visually-hidden">Cari mutiara kata</label>
+          <input id="quoteSearchInput" type="search" class="filter-input" placeholder="Cari mutiara kata (Arab/BM)..." />
+        </search>
+      </div>
+      <div id="quotesDashboard" class="quiz-dashboard" aria-label="Papan Mutiara Kata Mengikut Bahagian"></div>
+      <div id="quotesSubFilterBar" class="quiz-subfilter-bar" hidden></div>
+      <div id="quotesActiveSummary" class="quiz-active-summary" hidden></div>
+      <div id="quotesGrid" class="quotes-grid"></div>
+      <footer id="quotesFooterNav" class="panel-footer-nav"></footer>
+    </section>
+
+    <!-- TAB 5: GLOSSARY -->
+    <section id="tab-glossary" class="tab-panel" role="tabpanel" aria-labelledby="tabBtn-glossary">
+      <div class="panel-header">
+        <div>
+          <h2>Glosari Istilah Wasatiah al-Quran</h2>
+          <p class="panel-desc">Rujukan istilah kunci dalam <em>Al-Wasaṭiyyah fī al-Qur’ān al-Karīm</em> merangkumi konsep wasatiah, khairiyyah, al-‘adl, al-yusr, al-ḥikmah, akidah, ibadah, akhlak dan tasyri‘.</p>
+        </div>
+        <search class="filter-controls">
+          <label for="glossarySearchInput" class="visually-hidden">Cari istilah glosari</label>
+          <input id="glossarySearchInput" type="search" class="filter-input" placeholder="Cari istilah Arab, transliterasi, atau BM..." />
+        </search>
+      </div>
+      <div id="glossaryGrid" class="glossary-grid"></div>
+      <footer class="panel-footer-nav">
+        <button type="button" class="ctrl-btn panel-home-btn" data-home-frontpage="true" title="Kembali ke Paparan Utama &amp; Frontpage Pengenalan" aria-label="Kembali ke Paparan Utama (Home)">
+          <svg class="ic" aria-hidden="true"><use href="#i-home"/></svg> Home
+        </button>
+      </footer>
+    </section>
+
+    <!-- TAB 6: QUIZ -->
+    <section id="tab-quiz" class="tab-panel" role="tabpanel" aria-labelledby="tabBtn-quiz">
+      <div class="panel-header">
+        <div>
+          <h2>Kuiz Kefahaman Wasatiah Dalam al-Quran (Mengikut Bahagian)</h2>
+          <p class="panel-desc">Ujian kefahaman mengikut Bahagian lengkap dengan skema jawapan, gred penguasaan, dan penukaran markah kepada peratus (<strong>/ 100%</strong>).</p>
+        </div>
+        <div class="quiz-score-box">
+          <span id="quizScoreText" class="quiz-score-pill">Keseluruhan: 0 / 0 (0%)</span>
+          <button id="quizSchemaToggleBtn" class="ctrl-btn" type="button" aria-pressed="false">Skema Jawapan</button>
+          <button id="quizResetGroupBtn" class="ctrl-btn" type="button">Ulang Bahagian Ini</button>
+          <button id="quizResetBtn" class="ctrl-btn" type="button">Ulang Semua</button>
+        </div>
+      </div>
+      <div id="quizDashboard" class="quiz-dashboard" aria-label="Papan Skor &amp; Peratusan Mengikut Bahagian"></div>
+      <div id="quizSubFilterBar" class="quiz-subfilter-bar"></div>
+      <div id="quizActiveSummary" class="quiz-active-summary"></div>
+      <div id="quizContainer" class="quiz-container"></div>
+      <footer id="quizFooterNav" class="panel-footer-nav"></footer>
+    </section>
+
+    <!-- TAB 7: FOOTNOTES, SCHOLARS, BIBLIOGRAPHY & ARCHIVE -->
+    <section id="tab-footnotes" class="tab-panel" role="tabpanel" aria-labelledby="tabBtn-footnotes">
+      <div class="panel-header">
+        <div>
+          <h2>Nota Kaki, Tokoh Ulama Rujukan &amp; Bibliografi Karya</h2>
+          <p class="panel-desc">Himpunan nota kaki takhrij, tokoh ulama silam dan moden, serta 198 karya rujukan yang dipetik dalam <em>Al-Wasaṭiyyah fī al-Qur’ān al-Karīm</em>.</p>
+        </div>
+        <search class="filter-controls">
+          <label for="fnSearchInput" class="visually-hidden">Cari nota kaki, tokoh ulama, kitab, atau buku rujukan</label>
+          <input id="fnSearchInput" type="search" class="filter-input" placeholder="Cari nota kaki, tokoh ulama, kitab, atau buku..." />
+        </search>
+      </div>
+
+      <div class="archive-toolbar">
+        <div class="seg-group" id="archiveViewToggle" role="group" aria-label="Pilih Paparan Arkib Rujukan">
+          <button class="seg-btn active" data-archive="footnotes" type="button">Nota Kaki Takhrij</button>
+          <button class="seg-btn" data-archive="scholars" type="button">Tokoh Ulama Rujukan</button>
+          <button class="seg-btn" data-archive="bibliography" type="button">Bibliografi Rujukan</button>
+        </div>
+        <div class="seg-group hidden" id="scholarEraToggle" role="group" aria-label="Tapis Era Tokoh Ulama">
+          <button class="seg-btn active" data-era="all" type="button">Semua</button>
+          <button class="seg-btn" data-era="klasik" type="button">Klasik</button>
+          <button class="seg-btn" data-era="moden" type="button">Moden</button>
+        </div>
+      </div>
+
+      <div id="footnotesList" class="footnotes-list"></div>
+      <div id="scholarsGrid" class="scholars-grid hidden"></div>
+      <div id="bibliographyGrid" class="bibliography-grid hidden"></div>
+      <footer class="panel-footer-nav">
+        <button type="button" class="ctrl-btn panel-home-btn" data-home-frontpage="true" title="Kembali ke Paparan Utama &amp; Frontpage Pengenalan" aria-label="Kembali ke Paparan Utama (Home)">
+          <svg class="ic" aria-hidden="true"><use href="#i-home"/></svg> Home
+        </button>
+      </footer>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <div class="footer-inner">
+      <p><strong>Al-Wasaṭiyyah fī al-Qur’ān al-Karīm (الْوَسَطِيَّةُ فِي الْقُرْآنِ الْكَرِيمِ)</strong> · Karya Dr. ‘Alī Muḥammad al-Ṣallābī</p>
+      <p class="footer-credit">Suntingan dan susunan web-PWA oleh: <strong>@Nagieb.SY</strong> · Edisi Dwibahasa Arab-Melayu (Mu’assasah Iqra’, Kaherah · 1428 H / 2007 M)</p>
+    </div>
+  </footer>
+
+  <!-- Native Top-Layer Dialogs -->
+  <dialog id="searchModal" class="native-dialog modal-lg" closedby="any" aria-labelledby="searchModalTitle">
+    <div class="modal-head">
+      <h1 id="searchModalTitle" class="dialog-h1"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg> Carian Pintar Dwibahasa</h1>
+      <button class="modal-close" id="closeSearchModal" type="button" aria-label="Tutup Carian"><svg class="ic" aria-hidden="true"><use href="#i-close"/></svg></button>
+    </div>
+    <div class="modal-body">
+      <search>
+        <label for="globalSearchInput" class="visually-hidden">Kata kunci carian dwibahasa</label>
+        <input id="globalSearchInput" type="search" class="global-search-input" autofocus placeholder="Taip kata kunci BM, Arab, atau no. halaman (cth: الوسطية, الغلو, التوحيد, 159)..." />
+      </search>
+      <div id="searchResultsCount" class="search-meta">Masukkan sekurang-kurangnya 2 aksara (atau no. halaman) untuk mencari subtopik, teks Arab, intisari, mutiara kata, dan glosari.</div>
+      <div id="searchResultsList" class="search-results"></div>
+    </div>
+  </dialog>
+
+  <dialog id="bookmarksModal" class="native-dialog" closedby="any" aria-labelledby="bookmarksModalTitle">
+    <div class="modal-head">
+      <h1 id="bookmarksModalTitle" class="dialog-h1"><svg class="ic" aria-hidden="true"><use href="#i-bookmark"/></svg> Senarai Penanda Halaman Tersimpan</h1>
+      <button class="modal-close" id="closeBookmarksModal" type="button" aria-label="Tutup Penanda"><svg class="ic" aria-hidden="true"><use href="#i-close"/></svg></button>
+    </div>
+    <div class="modal-body">
+      <div id="bookmarksList" class="bookmarks-list"></div>
+    </div>
+  </dialog>
+
+  <dialog id="fnModal" class="native-dialog" closedby="any" aria-labelledby="fnModalTitle">
+    <div class="modal-head">
+      <h1 id="fnModalTitle" class="dialog-h1"><svg class="ic" aria-hidden="true"><use href="#i-file"/></svg> Nota Kaki Ilmiah</h1>
+      <button class="modal-close" id="closeFnModal" type="button" aria-label="Tutup Nota Kaki"><svg class="ic" aria-hidden="true"><use href="#i-close"/></svg></button>
+    </div>
+    <div class="modal-body" id="fnModalBody"></div>
+  </dialog>
+
+  <dialog id="lightboxModal" class="native-dialog modal-xl" closedby="any" aria-labelledby="lightboxTitle">
+    <div class="modal-head">
+      <h1 id="lightboxTitle" class="dialog-h1">Poster Infografik</h1>
+      <button class="modal-close" id="closeLightboxModal" type="button" aria-label="Tutup Poster"><svg class="ic" aria-hidden="true"><use href="#i-close"/></svg></button>
+    </div>
+    <div class="modal-body lightbox-body">
+      <div class="lightbox-toolbar">
+        <div class="seg-group" id="lightboxZoomToggle" role="group" aria-label="Mod Zum Infografik">
+          <button class="seg-btn active" data-zoom="wide" type="button">Muat Lebar</button>
+          <button class="seg-btn" data-zoom="fit" type="button">Muat Skrin</button>
+          <button class="seg-btn" data-zoom="150" type="button">Zum 150%</button>
+        </div>
+        <button id="lightboxJumpBtn" class="ctrl-btn primary" type="button"><svg class="ic" aria-hidden="true"><use href="#i-book"/></svg> Buka Subtopik Rujukan</button>
+      </div>
+      <div id="lightboxStage" class="lightbox-stage zoom-wide">
+        <img id="lightboxImg" src="" alt="" />
+      </div>
+      <p id="lightboxCaption" class="lightbox-caption"></p>
+    </div>
+  </dialog>
+
+  <dialog id="peradabanModal" class="native-dialog modal-xl" closedby="any" aria-labelledby="peradabanModalTitle">
+    <div class="modal-head">
+      <h1 id="peradabanModalTitle" class="dialog-h1"><svg class="ic" aria-hidden="true"><use href="#i-globe"/></svg> Sumbangan Utama kepada UM, KN &amp; PBI</h1>
+      <button class="modal-close" id="closePeradabanModal" type="button" aria-label="Tutup Wawasan UM, KN dan PBI"><svg class="ic" aria-hidden="true"><use href="#i-close"/></svg></button>
+    </div>
+    <div class="modal-body" id="peradabanModalBody"></div>
+  </dialog>
+
+  <dialog id="chapterSummaryModal" class="native-dialog modal-lg" closedby="any" aria-labelledby="chapterSummaryModalTitle">
+    <div class="modal-head">
+      <h1 id="chapterSummaryModalTitle" class="dialog-h1"><svg class="ic" aria-hidden="true"><use href="#i-file"/></svg> Rumusan Umum Bahagian</h1>
+      <button class="modal-close" id="closeChapterSummaryModal" type="button" aria-label="Tutup Rumusan Bahagian"><svg class="ic" aria-hidden="true"><use href="#i-close"/></svg></button>
+    </div>
+    <div class="modal-body" id="chapterSummaryModalBody"></div>
+  </dialog>
+
+  <dialog id="quizLockModal" class="native-dialog" closedby="any" aria-labelledby="quizLockModalTitle">
+    <div class="modal-head">
+      <h1 id="quizLockModalTitle" class="dialog-h1"><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg> Skema Jawapan Masih Dikunci</h1>
+      <button class="modal-close" id="closeQuizLockModal" type="button" aria-label="Tutup Peringatan Skema"><svg class="ic" aria-hidden="true"><use href="#i-close"/></svg></button>
+    </div>
+    <div class="modal-body" id="quizLockModalBody"></div>
+  </dialog>
+
+  <dialog id="translitModal" class="native-dialog modal-lg" closedby="any" aria-labelledby="translitModalTitle">
+    <div class="modal-head">
+      <h1 id="translitModalTitle" class="dialog-h1"><svg class="ic" aria-hidden="true"><use href="#i-glossary"/></svg> Kaedah Transliterasi Arab–Rumi Aplikasi</h1>
+      <button class="modal-close" id="closeTranslitModal" type="button" aria-label="Tutup Kaedah Transliterasi"><svg class="ic" aria-hidden="true"><use href="#i-close"/></svg></button>
+    </div>
+    <div class="modal-body modal-body-with-foot" id="translitModalBody"></div>
+    <div class="modal-foot">
+      <span class="modal-foot-note">Piawaian Akademik · JAKIM / DBP — <em>Kitab Al-Wasaṭiyyah fī al-Qur’ān al-Karīm</em></span>
+      <button type="button" class="ctrl-btn primary modal-close-footer-btn" id="footerCloseTranslitModal" autofocus>
+        <svg class="ic ic-sm" aria-hidden="true"><use href="#i-close"/></svg> Tutup
+      </button>
+    </div>
+  </dialog>
+
+  <!-- Toast Notification -->
+  <div id="toastNotice" class="toast-notice" role="status" aria-live="polite">
+    <span id="toastIcon" aria-hidden="true">ℹ️</span>
+    <span id="toastMsg">Kandungan dilindungi. Sila baca secara terus dalam aplikasi 📖</span>
+  </div>
+
+  <script src="./data.js?v=1_salabiy"></script>
+  <script src="./app.js?v=1_salabiy"></script>
+</body>
+</html>

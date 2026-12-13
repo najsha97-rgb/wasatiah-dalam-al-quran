@@ -1,0 +1,8 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "wasatiah-al-sallabi",
+  "compatibility_date": "2026-12-13",
+  "assets": {
+    "directory": "."
+  }
+}

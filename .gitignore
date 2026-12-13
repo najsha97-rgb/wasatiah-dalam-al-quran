@@ -1,0 +1,17 @@
+# Fasal 72: Kekalkan semua sumber kitab asal, imej halaman, dan draf induk (.docx/.pdf) di luar repositori Git awam!
+sumber_arab/
+_scan_preview/
+*.docx
+*.pdf
+*.png
+!icons/*.png
+!images/*.png
+!docs/Ringkasan_*.docx
+~$*.docx
+Masjid al-Bukhari.png
+Masjid al-Bukhari_1.png
+Masjid al-Bukhari_bg.png
+PELAN_INDUK_DWIBAHASA_7_BUKU.md
+PANDUAN_PENYELARASAN.md
+.DS_Store
+Thumbs.db
