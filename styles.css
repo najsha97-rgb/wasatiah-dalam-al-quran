@@ -3960,9 +3960,10 @@
   }
 
   .ask-mode-pill.active {
-    background: var(--primary);
-    border-color: var(--gold);
-    color: var(--primary-contrast);
+    background: var(--btn-active-bg);
+    border-color: var(--btn-active-border);
+    color: var(--btn-active-text);
+    font-weight: 700;
   }
 
   .ask-chips {
@@ -3995,13 +3996,50 @@
     padding: 0.8rem 0.95rem;
     border-radius: 12px;
     border: 1px solid var(--border-strong);
-    background: var(--bg);
-    color: var(--text);
+    background-color: #ffffff;
+    color: #02120e;
+    color-scheme: light;
     font-family: inherit;
     font-size: 0.95rem;
     line-height: 1.55;
     resize: vertical;
     min-height: 86px;
+  }
+
+  .ask-textarea::placeholder {
+    color: #4b635b;
+    opacity: 1;
+  }
+
+  :root[data-theme="sepia"] .ask-textarea {
+    background-color: #fffdf7;
+    color: #2a2013;
+    color-scheme: light;
+  }
+
+  :root[data-theme="sepia"] .ask-textarea::placeholder {
+    color: #78664d;
+  }
+
+  :root[data-theme="dark"] .ask-textarea {
+    background-color: #1c1430;
+    color: #ffffff;
+    color-scheme: dark;
+  }
+
+  :root[data-theme="dark"] .ask-textarea::placeholder {
+    color: #cbb8e8;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]):not([data-theme="sepia"]) .ask-textarea {
+      background-color: #1c1430;
+      color: #ffffff;
+      color-scheme: dark;
+    }
+    :root:not([data-theme="light"]):not([data-theme="sepia"]) .ask-textarea::placeholder {
+      color: #cbb8e8;
+    }
   }
 
   .ask-textarea:focus {
