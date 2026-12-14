@@ -4551,6 +4551,7 @@
       renderGlossary,
       renderQuiz,
       renderFootnotes,
+      renderAskView,
     ].forEach(fn => {
       try { fn(); } catch (err) { console.error('Render error in', fn.name, err); }
     });
@@ -4561,9 +4562,461 @@
     }
 
     const urlTab = new URLSearchParams(window.location.search).get('tab');
-    if (urlTab && ['reader', 'summary', 'infographic', 'quotes', 'glossary', 'quiz', 'footnotes'].includes(urlTab)) {
+    if (urlTab && ['reader', 'summary', 'infographic', 'quotes', 'glossary', 'quiz', 'footnotes', 'ask'].includes(urlTab)) {
       switchTab(urlTab);
     }
+  }
+
+  /* ================== TANYA BUKU (AI) ================== */
+  const askState = {
+    answerMode: 'hybrid',
+    question: '',
+    loading: false,
+    answer: '',
+    usedMode: '',
+    error: '',
+    model: '',
+    sources: []
+  };
+
+  const ASK_STOPWORDS = new Set([
+    'apa', 'apakah', 'siapa', 'siapakah', 'bila', 'bilakah', 'mana', 'manakah',
+    'bagaimana', 'bagaimanakah', 'mengapa', 'kenapa', 'adakah', 'berapakah',
+    'yang', 'dan', 'atau', 'serta', 'di', 'ke', 'dari', 'daripada', 'kepada',
+    'pada', 'dalam', 'untuk', 'bagi', 'dengan', 'oleh', 'tentang', 'mengenai',
+    'adalah', 'ialah', 'merupakan', 'iaitu', 'yakni', 'ini', 'itu', 'tersebut',
+    'saya', 'aku', 'kita', 'kami', 'anda', 'kamu', 'mereka', 'beliau', 'dia',
+    'boleh', 'dapat', 'ada', 'tiada', 'tidak', 'bukan', 'sila', 'tolong',
+    'terangkan', 'jelaskan', 'nyatakan', 'huraikan', 'ceritakan', 'sebutkan',
+    'maksud', 'erti', 'definisi', 'pengarang'
+  ]);
+
+  function extractAskTokens(query) {
+    const norm = normalizeSearchText(query).replace(/[^\p{L}\p{N}\s-]/gu, ' ').replace(/\s+/g, ' ').trim();
+    if (!norm) return { tokens: [], phrase: '' };
+    const filtered = norm.split(/\s+/).filter(t => t.length >= 2 && !ASK_STOPWORDS.has(t));
+    const tokens = filtered.length ? Array.from(new Set(filtered)) : Array.from(new Set(norm.split(/\s+/).filter(t => t.length >= 2)));
+    return { tokens, phrase: norm };
+  }
+
+  function scoreAskTokens(tokens, phrase, normText, weight, phraseWeight = 0) {
+    let score = 0;
+    let hits = 0;
+    if (phraseWeight && phrase.length >= 4 && normText.includes(phrase)) score += phraseWeight;
+    for (const tok of tokens) {
+      if (normText.includes(tok)) {
+        score += weight;
+        hits += 1;
+      }
+    }
+    return { score, hits };
+  }
+
+  function retrieveAskPassages(query) {
+    const { tokens, phrase } = extractAskTokens(query);
+    if (!tokens.length && phrase.length < 2) return [];
+
+    const subBoostMap = new Map();
+    const addBoost = (chIdx, stIdx, extraScore, extraText) => {
+      if (!Number.isInteger(chIdx) || !Number.isInteger(stIdx)) return;
+      const key = `${chIdx}:${stIdx}`;
+      const prev = subBoostMap.get(key) || { score: 0, texts: [] };
+      prev.score += extraScore;
+      if (extraText) prev.texts.push(extraText);
+      subBoostMap.set(key, prev);
+    };
+
+    (DATA.modules || []).forEach(m => {
+      const mNorm = normalizeSearchText(`${m.num || ''} ${m.title || ''} ${m.desc || ''}`);
+      const res = scoreAskTokens(tokens, phrase, mNorm, 4, 8);
+      if (res.score > 0) addBoost(m.targetCh, m.targetSt, res.score, `${m.num}: ${m.title} — ${m.desc || ''}`);
+    });
+
+    (DATA.infographics || []).forEach(inf => {
+      const iNorm = normalizeSearchText(`${inf.title || ''} ${inf.caption || ''}`);
+      const res = scoreAskTokens(tokens, phrase, iNorm, 3, 6);
+      if (res.score > 0) addBoost(inf.targetCh, inf.targetSt, res.score, `Infografik (${inf.title}): ${inf.caption || ''}`);
+    });
+
+    const quoteMatches = [];
+    (DATA.quotes || []).forEach(qt => {
+      const qNorm = normalizeSearchText(`${qt.section || ''} ${qt.bm || ''} ${qt.ar || ''}`);
+      const res = scoreAskTokens(tokens, phrase, qNorm, 4, 10);
+      if (res.score > 0) {
+        quoteMatches.push({
+          score: res.score + res.hits * 2,
+          section: qt.section || 'Mutiara Kata',
+          bm: qt.bm || ''
+        });
+      }
+    });
+
+    const glossaryMatches = [];
+    (DATA.glossary || []).forEach(g => {
+      const gNorm = normalizeSearchText(`${g.term || ''} ${g.ar || ''} ${g.def || ''}`);
+      const res = scoreAskTokens(tokens, phrase, gNorm, 5, 12);
+      if (res.score > 0) {
+        glossaryMatches.push({
+          score: res.score + res.hits * 2,
+          term: g.term || '',
+          ar: g.ar || '',
+          def: g.def || ''
+        });
+      }
+    });
+
+    const candidates = [];
+    (DATA.chapters || []).forEach((ch, chIdx) => {
+      const chLabel = ch.sectionLabel || ch.title || `Bab ${chIdx + 1}`;
+      const chNorm = normalizeSearchText(`${chLabel} ${ch.title || ''} ${ch.arabicTitle || ''} ${ch.chapterSummary || ''}`);
+      (ch.subtopics || []).forEach((st, stIdx) => {
+        const stNorm = normalizeSearchText(`${st.title || ''} ${st.titleAr || ''}`);
+        const sumNorm = normalizeSearchText(`${st.summary || ''} ${(st.keyPoints || []).join(' ')}`);
+        const bmTexts = (st.blocks || []).map(b => b?.text || '').filter(Boolean);
+        const arTexts = (st.arabicBlocks || []).map(b => b?.ar || '').filter(Boolean);
+        const bodyNorm = normalizeSearchText(`${bmTexts.join(' ')} ${arTexts.join(' ')}`);
+
+        let score = 0;
+        let matched = 0;
+        if (phrase.length >= 4) {
+          if (stNorm.includes(phrase)) score += 16;
+          if (sumNorm.includes(phrase)) score += 10;
+          if (bodyNorm.includes(phrase)) score += 10;
+        }
+        for (const tok of tokens) {
+          let hit = false;
+          if (stNorm.includes(tok)) { score += 8; hit = true; }
+          if (chNorm.includes(tok)) { score += 4; hit = true; }
+          if (sumNorm.includes(tok)) { score += 5; hit = true; }
+          if (bodyNorm.includes(tok)) {
+            const occ = Math.min(4, bodyNorm.split(tok).length - 1);
+            score += 2 + occ;
+            hit = true;
+          }
+          if (hit) matched += 1;
+        }
+
+        const boost = subBoostMap.get(`${chIdx}:${stIdx}`);
+        if (boost) score += boost.score;
+        if (score <= 0) return;
+        score += matched * 3;
+
+        const scoredParas = bmTexts.map((txt, idx) => {
+          const pNorm = normalizeSearchText(`${txt} ${arTexts[idx] || ''}`);
+          let pScore = 0;
+          for (const tok of tokens) {
+            if (pNorm.includes(tok)) pScore += 1;
+          }
+          return { idx, txt, pScore };
+        });
+
+        const topParas = scoredParas
+          .filter(p => p.pScore > 0)
+          .sort((a, b) => b.pScore - a.pScore || a.idx - b.idx)
+          .slice(0, 6)
+          .sort((a, b) => a.idx - b.idx)
+          .map(p => p.txt);
+
+        const kpBlock = (st.keyPoints || []).length ? `Intisari: ${(st.keyPoints || []).join(' ')}` : (st.summary || '');
+        const excerptPieces = [
+          kpBlock,
+          ...(topParas.length ? topParas : bmTexts.slice(0, 4)),
+          ...(boost?.texts || [])
+        ].filter(Boolean);
+
+        const fullExcerpt = excerptPieces.join('\n').slice(0, 2300);
+        const snippetSource = topParas[0] || boost?.texts?.[0] || bmTexts[0] || st.summary || '';
+        const pageStr = st.page || st.pdfRange || ch.pageRange || '-';
+
+        candidates.push({
+          targetTab: 'reader',
+          chIdx,
+          stIdx,
+          score,
+          ref: `${chLabel} • ${st.title}, Hlm. ${pageStr}`,
+          tag: `${chLabel} • ${st.title} (Hlm. ${pageStr})`,
+          snippet: snippetSource.slice(0, 175) + (snippetSource.length > 175 ? '...' : ''),
+          text: fullExcerpt
+        });
+      });
+    });
+
+    candidates.sort((a, b) => b.score - a.score);
+    const results = candidates.slice(0, 4);
+
+    if (glossaryMatches.length) {
+      glossaryMatches.sort((a, b) => b.score - a.score);
+      const topG = glossaryMatches.slice(0, 4);
+      results.push({
+        targetTab: 'glossary',
+        chIdx: 0,
+        stIdx: 0,
+        score: topG[0].score,
+        ref: `Glosari Istilah (${topG.map(g => g.term).join(', ')})`,
+        tag: `Glosari Istilah (${topG.map(g => g.term).join(', ')})`,
+        snippet: `${topG[0].term} (${topG[0].ar}): ${topG[0].def}`.slice(0, 175),
+        text: topG.map(g => `${g.term} (${g.ar}): ${g.def}`).join('\n')
+      });
+    } else if (quoteMatches.length) {
+      quoteMatches.sort((a, b) => b.score - a.score);
+      const topQ = quoteMatches.slice(0, 3);
+      results.push({
+        targetTab: 'quotes',
+        chIdx: 0,
+        stIdx: 0,
+        score: topQ[0].score,
+        ref: `Mutiara Kata (${topQ[0].section})`,
+        tag: `Mutiara Kata · ${topQ[0].section}`,
+        snippet: topQ[0].bm.slice(0, 175),
+        text: topQ.map(q => `[${q.section}] ${q.bm}`).join('\n')
+      });
+    }
+
+    return results;
+  }
+
+  function formatAskAnswerHtml(rawText) {
+    const safe = escHtml(rawText);
+    const formatted = safe
+      .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+      .replace(/\[([^\]\n]{4,120}(?:Hlm\.|Glosari|Mutiara|Bab|Juzuk|Mukadimah)[^\]\n]*)\]/gi, '<span class="ask-cite-tag">[$1]</span>');
+    return formatted
+      .split(/\n{2,}/)
+      .map(para => `<p>${para.replace(/\n/g, '<br>')}</p>`)
+      .join('');
+  }
+
+  async function submitAskQuestion() {
+    const q = String(askState.question || '').trim();
+    if (q.length < 3) {
+      askState.error = 'Sila taip soalan sekurang-kurangnya 3 aksara.';
+      renderAskView();
+      return;
+    }
+
+    if (!navigator.onLine) {
+      askState.error = 'Anda sedang berada di luar talian (offline). Ciri Tanya Buku (AI) memerlukan sambungan internet, namun anda masih boleh menggunakan Carian Pintar Dwibahasa (Ctrl+K) secara offline.';
+      renderAskView();
+      return;
+    }
+
+    const passages = retrieveAskPassages(q);
+    askState.sources = passages;
+    askState.answer = '';
+    askState.usedMode = '';
+    askState.error = '';
+    askState.model = '';
+
+    if (askState.answerMode === 'strict' && !passages.length) {
+      askState.error = 'Tiada petikan kata kunci yang sepadan ditemui dalam kitab bagi mod Teks Buku Sahaja. Cuba tukar ke mod "Buku + Huraian Luas (AI)" atau gunakan kata kunci lain.';
+      renderAskView();
+      return;
+    }
+
+    askState.loading = true;
+    renderAskView();
+
+    try {
+      const resp = await fetch('./api/ask', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          mode: askState.answerMode,
+          question: q,
+          passages: passages.map(p => ({ ref: p.ref, text: p.text }))
+        })
+      });
+
+      const contentType = resp.headers.get('content-type') || '';
+      const data = contentType.includes('application/json') ? await resp.json().catch(() => null) : null;
+
+      if (!resp.ok) {
+        if (resp.status === 404 || resp.status === 405) {
+          throw new Error('Endpoint /api/ask tidak ditemui di pelayan ini. Pastikan projek di-deploy ke Cloudflare Pages dengan folder functions/api/ask.js.');
+        }
+        throw new Error(data?.error || `Permintaan gagal (status ${resp.status}).`);
+      }
+
+      askState.answer = data?.answer || '';
+      askState.model = data?.model || '';
+      askState.usedMode = data?.mode || askState.answerMode;
+      if (!askState.answer) {
+        askState.error = 'Tiada jawapan diterima daripada AI. Sila cuba lagi.';
+      }
+    } catch (err) {
+      askState.error = err?.message || 'Gagal menghubungi perkhidmatan AI buat masa ini.';
+    } finally {
+      askState.loading = false;
+      renderAskView();
+    }
+  }
+
+  function renderAskView() {
+    const container = $('#askContainer');
+    if (!container) return;
+
+    const descEl = $('#askModeDesc');
+    if (descEl) {
+      descEl.textContent = askState.answerMode === 'hybrid'
+        ? 'Mengutamakan petikan kitab Al-Wasaṭiyyah fī al-Qur’ān al-Karīm (termasuk Glosari, Modul, Infografik & Mutiara Kata), diikuti huraian lanjutan & aplikasi semasa oleh AI secara berlabel.'
+        : 'Menjawab 100% hanya berdasarkan petikan yang ditemui dalam kitab Al-Wasaṭiyyah fī al-Qur’ān al-Karīm (termasuk Glosari, Modul & Mutiara Kata) tanpa tambahan luar.';
+    }
+
+    const samplePrompts = [
+      'Apakah maksud ummatan wasatan dan enam wajah wasatiah dalam al-Quran?',
+      'Bagaimana mengaplikasikan nilai wasatiah al-Quran dalam cabaran dunia moden?',
+      'Bagaimanakah pendekatan wasatiah al-Quran dalam akidah, qada dan qadar?',
+      'Apakah bentuk wasatiah dalam ibadah, akhlak dan syariat Islam?'
+    ];
+
+    const modeOptions = [
+      { id: 'hybrid', label: 'Buku + Huraian Luas (AI)' },
+      { id: 'strict', label: 'Teks Buku Sahaja (Ketat)' }
+    ];
+
+    const offlineNotice = !navigator.onLine
+      ? `<div class="ask-status-banner info">Anda sedang berada di luar talian (offline). Sambungkan internet untuk menggunakan Tanya Buku (AI).</div>`
+      : '';
+    const errorHtml = askState.error
+      ? `<div class="ask-status-banner error">${escHtml(askState.error)}</div>`
+      : '';
+    const loadingHtml = askState.loading
+      ? `<div class="ask-status-banner info">Sedang menapis petikan kitab &amp; menyusun jawapan daripada Gemini...</div>`
+      : '';
+
+    const answerTitle = (askState.usedMode || askState.answerMode) === 'strict'
+      ? 'Jawapan Ketat Berasaskan Teks Kitab'
+      : 'Jawapan Berpaksikan Kitab + Huraian AI';
+
+    const answerHtml = askState.answer
+      ? `<section class="ask-answer-card" aria-live="polite">
+          <div class="ask-answer-header">
+            <span class="ask-answer-title">${answerTitle}</span>
+            ${askState.model ? `<span class="ask-model-badge">Model: ${escHtml(askState.model)}</span>` : ''}
+          </div>
+          <div class="ask-answer-body">${formatAskAnswerHtml(askState.answer)}</div>
+        </section>`
+      : '';
+
+    const sourcesHtml = askState.sources.length
+      ? `<section aria-label="Petikan Rujukan yang Dipadankan">
+          <h3 class="ask-sources-heading">Petikan Kitab yang Dirujuk (${askState.sources.length} padanan teratas — klik untuk buka sumber):</h3>
+          <div class="ask-sources-grid">
+            ${askState.sources.map(s => `
+              <div class="ask-source-card" role="button" tabindex="0" data-ask-tab="${escHtml(s.targetTab || 'reader')}" data-ask-ch="${s.chIdx}" data-ask-st="${s.stIdx}">
+                <div class="ask-source-tag">${escHtml(s.tag)}</div>
+                <div class="ask-source-snippet">${escHtml(s.snippet)}</div>
+              </div>
+            `).join('')}
+          </div>
+        </section>`
+      : (askState.answer && !askState.error
+          ? `<div class="ask-status-banner info">Tiada petikan kata kunci langsung ditemui dalam kitab bagi soalan ini; jawapan di atas dijana berdasarkan pengetahuan umum yang selari dengan manhaj wasaṭiyyah al-Quran.</div>`
+          : '');
+
+    container.innerHTML = `
+      ${offlineNotice}
+      <section class="ask-panel">
+        <div class="ask-mode-row" role="group" aria-label="Mod Jawapan AI">
+          <span class="ask-mode-label">Mod jawapan:</span>
+          ${modeOptions.map(opt => `
+            <button class="ask-mode-pill ${askState.answerMode === opt.id ? 'active' : ''}" data-ask-mode="${opt.id}" type="button" ${askState.loading ? 'disabled' : ''}>${escHtml(opt.label)}</button>
+          `).join('')}
+        </div>
+
+        <div class="ask-chips" aria-label="Contoh Soalan">
+          ${samplePrompts.map(sp => `
+            <button class="ask-chip-btn" data-ask-sample="${escHtml(sp)}" type="button" ${askState.loading ? 'disabled' : ''}>${escHtml(sp)}</button>
+          `).join('')}
+        </div>
+
+        <form id="askBookForm">
+          <textarea
+            id="askQuestionInput"
+            class="ask-textarea"
+            rows="3"
+            maxlength="700"
+            placeholder="Taip soalan anda tentang kandungan kitab Al-Wasaṭiyyah fī al-Qur’ān al-Karīm atau aplikasi wasaṭiyyah masa kini..."
+            ${askState.loading ? 'disabled' : ''}
+          >${escHtml(askState.question)}</textarea>
+          <div class="ask-form-actions">
+            <div class="ask-btn-group">
+              <button class="ctrl-btn primary" id="btnAskSubmit" type="submit" ${askState.loading ? 'disabled' : ''}>
+                ${askState.loading ? 'Menjana Jawapan...' : 'Tanya Buku'}
+              </button>
+              <button class="ctrl-btn" id="btnAskClear" type="button" ${askState.loading ? 'disabled' : ''}>Kosongkan</button>
+            </div>
+            <span class="ask-hint">Tekan Ctrl+Enter untuk hantar • Klik kad rujukan di bawah untuk semak nas asal</span>
+          </div>
+        </form>
+      </section>
+
+      ${loadingHtml}
+      ${errorHtml}
+      ${answerHtml}
+      ${sourcesHtml}
+    `;
+
+    const inputEl = $('#askQuestionInput');
+    inputEl?.addEventListener('input', (e) => {
+      askState.question = e.target.value;
+    });
+    inputEl?.addEventListener('keydown', (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key === 'Enter' && !askState.loading) {
+        e.preventDefault();
+        submitAskQuestion();
+      }
+    });
+
+    $('#askBookForm')?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (!askState.loading) submitAskQuestion();
+    });
+
+    $('#btnAskClear')?.addEventListener('click', () => {
+      askState.question = '';
+      askState.answer = '';
+      askState.usedMode = '';
+      askState.error = '';
+      askState.model = '';
+      askState.sources = [];
+      renderAskView();
+      $('#askQuestionInput')?.focus();
+    });
+
+    container.querySelectorAll('[data-ask-mode]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        askState.answerMode = btn.dataset.askMode;
+        renderAskView();
+      });
+    });
+
+    container.querySelectorAll('[data-ask-sample]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        askState.question = btn.dataset.askSample;
+        renderAskView();
+        $('#askQuestionInput')?.focus();
+      });
+    });
+
+    container.querySelectorAll('.ask-source-card').forEach(el => {
+      const openSrc = () => {
+        const targetTab = el.dataset.askTab || 'reader';
+        if (targetTab === 'glossary' || targetTab === 'quotes') {
+          switchTab(targetTab);
+          scrollToElementTop($('#main-content'));
+        } else {
+          jumpToSubtopic(Number(el.dataset.askCh), Number(el.dataset.askSt));
+        }
+      };
+      el.addEventListener('click', openSrc);
+      el.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          openSrc();
+        }
+      });
+    });
   }
 
   document.addEventListener('DOMContentLoaded', init);

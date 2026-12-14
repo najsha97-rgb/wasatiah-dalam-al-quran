@@ -15,3 +15,9 @@ PELAN_INDUK_DWIBAHASA_7_BUKU.md
 PANDUAN_PENYELARASAN.md
 .DS_Store
 Thumbs.db
+.dev.vars
+.dev.vars.*
+.env
+.env.*
+.wrangler/
+node_modules/

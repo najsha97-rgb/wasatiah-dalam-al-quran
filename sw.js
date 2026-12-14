@@ -1,4 +1,4 @@
-const CACHE_NAME = 'wasatiah-salabiy-v5';
+const CACHE_NAME = 'wasatiah-salabiy-v6';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -53,6 +53,7 @@ self.addEventListener('fetch', (event) => {
   if (event.request.headers.has('range') || /\.mp3(\?|$)/i.test(event.request.url)) return;
   if (event.request.method !== 'GET') return;
   const url = new URL(event.request.url);
+  if (url.pathname.startsWith('/api/')) return;
   const isCoreTextAsset = url.origin === self.location.origin && (
     url.pathname.endsWith('/') ||
     /\.(html|js|css|json)$/i.test(url.pathname)

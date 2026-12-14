@@ -137,6 +137,7 @@
             <button class="tab-btn" id="tabBtn-glossary" data-tab="glossary" role="tab" aria-selected="false" aria-controls="tab-glossary" type="button">Glosari</button>
             <button class="tab-btn has-menu" id="tabBtn-quiz" data-tab="quiz" role="tab" aria-selected="false" aria-controls="tab-quiz" aria-haspopup="menu" aria-expanded="false" type="button">Kuiz <span class="tab-caret" aria-hidden="true">▾</span></button>
             <button class="tab-btn" id="tabBtn-footnotes" data-tab="footnotes" role="tab" aria-selected="false" aria-controls="tab-footnotes" type="button">Nota &amp; Arkib</button>
+            <button class="tab-btn" id="tabBtn-ask" data-tab="ask" role="tab" aria-selected="false" aria-controls="tab-ask" type="button">Tanya Buku (AI)</button>
           </div>
         </nav>
         <button id="navScrollNext" class="nav-arrow-btn" type="button" aria-label="Skrol menu ke kanan">
@@ -459,6 +460,7 @@
             <button type="button" class="drawer-tab-btn" data-tab="glossary">Glosari</button>
             <button type="button" class="drawer-tab-btn" data-tab="quiz">Kuiz</button>
             <button type="button" class="drawer-tab-btn" data-tab="footnotes">Nota &amp; Arkib</button>
+            <button type="button" class="drawer-tab-btn" data-tab="ask">Tanya Buku (AI)</button>
           </nav>
           <div class="sidebar-header">
             <search class="sidebar-search-wrap">
@@ -616,6 +618,22 @@
       <div id="footnotesList" class="footnotes-list"></div>
       <div id="scholarsGrid" class="scholars-grid hidden"></div>
       <div id="bibliographyGrid" class="bibliography-grid hidden"></div>
+      <footer class="panel-footer-nav">
+        <button type="button" class="ctrl-btn panel-home-btn" data-home-frontpage="true" title="Kembali ke Paparan Utama &amp; Frontpage Pengenalan" aria-label="Kembali ke Paparan Utama (Home)">
+          <svg class="ic" aria-hidden="true"><use href="#i-home"/></svg> Home
+        </button>
+      </footer>
+    </section>
+
+    <!-- TAB 8: TANYA BUKU (AI) -->
+    <section id="tab-ask" class="tab-panel" role="tabpanel" aria-labelledby="tabBtn-ask">
+      <div class="panel-header">
+        <div>
+          <h2>Tanya Buku (AI) — Al-Wasaṭiyyah fī al-Qur’ān al-Karīm</h2>
+          <p class="panel-desc" id="askModeDesc">Mengutamakan petikan kitab (termasuk Glosari, Modul, Infografik &amp; Mutiara Kata), diikuti huraian lanjutan &amp; aplikasi semasa oleh AI secara berlabel.</p>
+        </div>
+      </div>
+      <div id="askContainer"></div>
       <footer class="panel-footer-nav">
         <button type="button" class="ctrl-btn panel-home-btn" data-home-frontpage="true" title="Kembali ke Paparan Utama &amp; Frontpage Pengenalan" aria-label="Kembali ke Paparan Utama (Home)">
           <svg class="ic" aria-hidden="true"><use href="#i-home"/></svg> Home
