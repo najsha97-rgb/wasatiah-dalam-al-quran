@@ -3752,7 +3752,7 @@
         statusEl.textContent = 'Pelayar tidak menyokong bacaan suara';
         statusEl.classList.add('is-warn');
       } else if (missing) {
-        statusEl.textContent = 'Suara Arab tiada pada peranti — lihat Panduan';
+        statusEl.textContent = 'Suara Arab gagal/tiada — guna Chrome/Firefox/Edge atau lihat Panduan';
         statusEl.classList.add('is-warn');
       } else {
         statusEl.textContent = 'Sedia membaca teks Arab';
@@ -3900,7 +3900,7 @@
       stopTTS();
       if (wasActive && errCode !== 'canceled' && errCode !== 'interrupted') {
         if (statusEl) {
-          statusEl.textContent = 'Suara Arab tiada / tidak dapat dimainkan pada peranti ini';
+          statusEl.textContent = 'Suara Arab disekat pelayar ini / belum dipasang — guna Chrome, Firefox atau Edge';
           statusEl.classList.add('is-warn');
         }
         openTtsGuideModal();
@@ -3919,7 +3919,7 @@
     const arVoices = all.filter(isArabicVoice);
     if (all.length > 0 && arVoices.length === 0) {
       syncTtsAvailabilityUI(all.length, 0);
-      announceStatus('Suara Arab belum dipasang pada peranti ini. Sila ikut panduan pengaktifan.');
+      announceStatus('Suara Arab belum diaktifkan atau disekat pelayar (Samsung/Mi Browser). Sila ikut panduan.');
       openTtsGuideModal();
       return;
     }

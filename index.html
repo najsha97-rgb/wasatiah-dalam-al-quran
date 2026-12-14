@@ -426,7 +426,7 @@
         </div>
         <div class="ar-voice-right">
           <span id="ttsStatusText" class="tts-status">Sedia membaca teks Arab</span>
-          <button id="ttsHelpBtn" class="ctrl-btn tts-help-btn" type="button" title="Panduan mengaktifkan suara Arab pada telefon Chrome / Samsung / iOS">Panduan Suara</button>
+          <button id="ttsHelpBtn" class="ctrl-btn tts-help-btn" type="button" title="Panduan suara bacaan Arab (Chrome / Firefox / Edge / iOS)">Panduan Suara</button>
           <button id="ttsStopBtn" class="ctrl-btn danger hidden" type="button"><svg class="ic" aria-hidden="true"><use href="#i-stop"/></svg> Henti</button>
         </div>
       </div>
@@ -760,10 +760,10 @@
       <button class="modal-close" id="closeTtsGuideModal" type="button" aria-label="Tutup Panduan Suara"><svg class="ic" aria-hidden="true"><use href="#i-close"/></svg></button>
     </div>
     <div class="modal-body modal-body-with-foot">
-      <p class="modal-lead">Ciri <strong>Dengar Arab</strong> menggunakan enjin suara terbina pada peranti anda. Kebanyakan telefon pintar di Malaysia (Chrome / Samsung Internet) tidak memuat turun pek suara Bahasa Arab secara lalai.</p>
+      <p class="modal-lead">Ciri <strong>Dengar Arab</strong> menggunakan enjin suara terbina pada peranti anda. Untuk bacaan paling lancar di Android, disyorkan guna pelayar <strong>Chrome</strong>, <strong>Google</strong>, <strong>Firefox</strong> atau <strong>Microsoft Edge</strong> (pelayar terbina <em>Samsung Internet</em> &amp; <em>Mi Browser</em> lazimnya menyekat enjin suara Web-PWA).</p>
       <div class="tts-guide-grid">
         <div class="tts-guide-card">
-          <h3>Android (Chrome &amp; Samsung Internet)</h3>
+          <h3>Android (Chrome, Google &amp; Firefox)</h3>
           <ol class="tts-guide-steps">
             <li>Buka <strong>Tetapan (Settings)</strong> telefon anda.</li>
             <li>Pilih <strong>Pengurusan Umum / Sistem</strong> &rarr; <strong>Teks ke Pertuturan (Text-to-speech output)</strong>.</li>
@@ -771,6 +771,7 @@
             <li>Tekan ikon gear (<strong>&#9881;</strong>) &rarr; <strong>Pasang data suara (Install voice data)</strong>.</li>
             <li>Pilih <strong>Arabic (Bahasa Arab)</strong> &amp; muat turun pek suara, kemudian muat semula aplikasi ini.</li>
           </ol>
+          <p class="tts-guide-alt"><strong>Pengguna Samsung Internet / Mi Browser:</strong> Jika suara tidak berbunyi walaupun pek Arab sudah dipasang, buka aplikasi ini menggunakan pelayar <strong>Chrome</strong>, <strong>Firefox</strong> atau <strong>Microsoft Edge</strong>.</p>
         </div>
         <div class="tts-guide-card">
           <h3>iPhone / iPad (Safari &amp; Chrome iOS)</h3>
@@ -798,6 +799,6 @@
   </div>
 
   <script src="./data.js?v=1_salabiy"></script>
-  <script src="./app.js?v=1_salabiy"></script>
+  <script src="./app.js?v=1_salabiy_tts5"></script>
 </body>
 </html>

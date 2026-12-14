@@ -1,4 +1,4 @@
-const CACHE_NAME = 'wasatiah-salabiy-v10';
+const CACHE_NAME = 'wasatiah-salabiy-v11-tts5';
 const CORE_ASSETS = [
   './',
   './index.html',
