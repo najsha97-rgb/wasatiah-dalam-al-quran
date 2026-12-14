@@ -1,4 +1,4 @@
-const CACHE_NAME = 'wasatiah-salabiy-v7';
+const CACHE_NAME = 'wasatiah-salabiy-v10';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -13,6 +13,7 @@ const CORE_ASSETS = [
   './images/hero-bg-dark.jpg',
   './images/hero-frontpage.jpg',
   './images/hero-frontpage-dark.jpg',
+  './images/qr-maybank-test.png',
   './images/section-portal-masjid.jpg',
   './images/section-portal-masjid.webp',
   './images/sidebar-aura-dark.svg',

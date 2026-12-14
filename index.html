@@ -426,6 +426,7 @@
         </div>
         <div class="ar-voice-right">
           <span id="ttsStatusText" class="tts-status">Sedia membaca teks Arab</span>
+          <button id="ttsHelpBtn" class="ctrl-btn tts-help-btn" type="button" title="Panduan mengaktifkan suara Arab pada telefon Chrome / Samsung / iOS">Panduan Suara</button>
           <button id="ttsStopBtn" class="ctrl-btn danger hidden" type="button"><svg class="ic" aria-hidden="true"><use href="#i-stop"/></svg> Henti</button>
         </div>
       </div>
@@ -643,9 +644,20 @@
   </main>
 
   <footer class="app-footer">
-    <div class="footer-inner">
-      <p><strong>Al-Wasaṭiyyah fī al-Qur’ān al-Karīm (الْوَسَطِيَّةُ فِي الْقُرْآنِ الْكَرِيمِ)</strong> · Karya Dr. ‘Alī Muḥammad al-Ṣallābī</p>
-      <p class="footer-credit">Suntingan dan susunan web-PWA oleh: <strong>@Nagieb.SY</strong> · Edisi Dwibahasa Arab-Melayu (Mu’assasah Iqra’, Kaherah · 1428 H / 2007 M)</p>
+    <div class="footer-inner footer-inner-grid">
+      <div class="footer-info">
+        <p><strong>Al-Wasaṭiyyah fī al-Qur’ān al-Karīm (الْوَسَطِيَّةُ فِي الْقُرْآنِ الْكَرِيمِ)</strong> · Karya Dr. ‘Alī Muḥammad al-Ṣallābī</p>
+        <p class="footer-credit">Suntingan dan susunan web-PWA oleh: <strong>@Nagieb.SY</strong> · Edisi Dwibahasa Arab-Melayu (Mu’assasah Iqra’, Kaherah · 1428 H / 2007 M)</p>
+      </div>
+      <aside class="footer-qr-card" aria-label="Kod QR DuitNow Maybank (Test-Run)">
+        <div class="footer-qr-frame">
+          <img src="./images/qr-maybank-test.png" alt="Kod QR DuitNow Maybank untuk Test-Run" width="152" height="152" class="footer-qr-img" loading="lazy" />
+        </div>
+        <div class="footer-qr-meta">
+          <span class="footer-qr-badge">Test-Run · DuitNow QR</span>
+          <p class="footer-qr-caption">Imbas kod QR DuitNow (MAE / Bank / e-Dompet) untuk uji cuba</p>
+        </div>
+      </aside>
     </div>
   </footer>
 
@@ -737,6 +749,43 @@
     <div class="modal-foot">
       <span class="modal-foot-note">Piawaian Akademik · JAKIM / DBP — <em>Kitab Al-Wasaṭiyyah fī al-Qur’ān al-Karīm</em></span>
       <button type="button" class="ctrl-btn primary modal-close-footer-btn" id="footerCloseTranslitModal" autofocus>
+        <svg class="ic ic-sm" aria-hidden="true"><use href="#i-close"/></svg> Tutup
+      </button>
+    </div>
+  </dialog>
+
+  <dialog id="ttsGuideModal" class="native-dialog modal-lg" closedby="any" aria-labelledby="ttsGuideModalTitle">
+    <div class="modal-head">
+      <h1 id="ttsGuideModalTitle" class="dialog-h1"><svg class="ic" aria-hidden="true"><use href="#i-volume"/></svg> Panduan Mengaktifkan Suara Bacaan Arab</h1>
+      <button class="modal-close" id="closeTtsGuideModal" type="button" aria-label="Tutup Panduan Suara"><svg class="ic" aria-hidden="true"><use href="#i-close"/></svg></button>
+    </div>
+    <div class="modal-body modal-body-with-foot">
+      <p class="modal-lead">Ciri <strong>Dengar Arab</strong> menggunakan enjin suara terbina pada peranti anda. Kebanyakan telefon pintar di Malaysia (Chrome / Samsung Internet) tidak memuat turun pek suara Bahasa Arab secara lalai.</p>
+      <div class="tts-guide-grid">
+        <div class="tts-guide-card">
+          <h3>Android (Chrome &amp; Samsung Internet)</h3>
+          <ol class="tts-guide-steps">
+            <li>Buka <strong>Tetapan (Settings)</strong> telefon anda.</li>
+            <li>Pilih <strong>Pengurusan Umum / Sistem</strong> &rarr; <strong>Teks ke Pertuturan (Text-to-speech output)</strong>.</li>
+            <li>Pada <em>Preferred engine</em>, pilih <strong>Speech Recognition and Synthesis from Google</strong>.</li>
+            <li>Tekan ikon gear (<strong>&#9881;</strong>) &rarr; <strong>Pasang data suara (Install voice data)</strong>.</li>
+            <li>Pilih <strong>Arabic (Bahasa Arab)</strong> &amp; muat turun pek suara, kemudian muat semula aplikasi ini.</li>
+          </ol>
+        </div>
+        <div class="tts-guide-card">
+          <h3>iPhone / iPad (Safari &amp; Chrome iOS)</h3>
+          <ol class="tts-guide-steps">
+            <li>Buka <strong>Settings</strong> &rarr; <strong>Accessibility</strong>.</li>
+            <li>Pilih <strong>Spoken Content</strong> &rarr; <strong>Voices</strong> &rarr; <strong>Arabic</strong>.</li>
+            <li>Muat turun suara <strong>Maged</strong> atau <strong>Tariq</strong>, kemudian buka semula pelayar.</li>
+          </ol>
+          <p class="tts-guide-alt"><strong>Alternatif Segera (Tanpa Ubah Tetapan):</strong> Buka aplikasi ini melalui <strong>Microsoft Edge Mobile</strong> yang menyertakan suara Arab neural secara terbina.</p>
+        </div>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <span class="modal-foot-note">Enjin Web Speech API peranti &middot; Sokongan Bahasa Arab (ar-SA)</span>
+      <button type="button" class="ctrl-btn primary modal-close-footer-btn" id="footerCloseTtsGuideModal" autofocus>
         <svg class="ic ic-sm" aria-hidden="true"><use href="#i-close"/></svg> Tutup
       </button>
     </div>

@@ -3728,40 +3728,140 @@
   }
 
   /* ================== ARABIC TTS ================== */
-  function populateArabicVoices() {
-    if (!('speechSynthesis' in window)) return;
-    const sel = $('#arVoiceSelect');
-    if (!sel) return;
+  function isArabicVoice(v) {
+    if (!v) return false;
+    const lang = String(v.lang || '').toLowerCase();
+    const name = String(v.name || '').toLowerCase();
+    if (lang.startsWith('ar') || lang.includes('_ar') || lang.includes('-ar')) return true;
+    return /\b(arabic|arab|naayf|hamed|salma|tariq|maged|laila|zeina|zariyah)\b/.test(name) || /عرب/.test(name);
+  }
+
+  function getArabicVoices() {
+    if (!('speechSynthesis' in window)) return [];
     const all = window.speechSynthesis.getVoices() || [];
-    const arVoices = all.filter(v => (v.lang || '').toLowerCase().startsWith('ar'));
-    const list = arVoices.length ? arVoices : all;
-    sel.innerHTML = list.length
-      ? list.map(v => `<option value="${escHtml(v.voiceURI)}">${escHtml(v.name)} (${escHtml(v.lang)})</option>`).join('')
-      : '<option value="">Suara lalai sistem</option>';
-    if (state.selectedVoiceURI && list.some(v => v.voiceURI === state.selectedVoiceURI)) {
-      sel.value = state.selectedVoiceURI;
+    return all.filter(isArabicVoice);
+  }
+
+  function syncTtsAvailabilityUI(allCount, arCount) {
+    const statusEl = $('#ttsStatusText');
+    const helpBtn = $('#ttsHelpBtn');
+    const missing = allCount > 0 && arCount === 0;
+    if (helpBtn) helpBtn.classList.toggle('is-needed', missing);
+    if (!state.ttsActive && statusEl) {
+      if (!('speechSynthesis' in window)) {
+        statusEl.textContent = 'Pelayar tidak menyokong bacaan suara';
+        statusEl.classList.add('is-warn');
+      } else if (missing) {
+        statusEl.textContent = 'Suara Arab tiada pada peranti — lihat Panduan';
+        statusEl.classList.add('is-warn');
+      } else {
+        statusEl.textContent = 'Sedia membaca teks Arab';
+        statusEl.classList.remove('is-warn');
+      }
     }
   }
 
+  function populateArabicVoices() {
+    if (!('speechSynthesis' in window)) {
+      syncTtsAvailabilityUI(0, 0);
+      return;
+    }
+    const sel = $('#arVoiceSelect');
+    const all = window.speechSynthesis.getVoices() || [];
+    const arVoices = all.filter(isArabicVoice);
+    if (sel) {
+      if (arVoices.length) {
+        sel.innerHTML = arVoices.map(v => `<option value="${escHtml(v.voiceURI)}">${escHtml(v.name)} (${escHtml(v.lang)})</option>`).join('');
+        if (state.selectedVoiceURI && arVoices.some(v => v.voiceURI === state.selectedVoiceURI)) {
+          sel.value = state.selectedVoiceURI;
+        } else {
+          const preferred = arVoices.find(v => /naayf|hamed|salma|maged|tariq|google|natural/i.test(v.name)) || arVoices[0];
+          if (preferred) {
+            sel.value = preferred.voiceURI;
+            state.selectedVoiceURI = preferred.voiceURI;
+          }
+        }
+      } else {
+        sel.innerHTML = all.length
+          ? '<option value="">Tiada suara Arab dikesan (Cuba ar-SA)</option>'
+          : '<option value="">Suara lalai sistem (ar-SA)</option>';
+      }
+    }
+    syncTtsAvailabilityUI(all.length, arVoices.length);
+  }
+
   function getActiveVoice() {
-    if (!('speechSynthesis' in window)) return null;
-    const voices = window.speechSynthesis.getVoices() || [];
-    return voices.find(v => v.voiceURI === state.selectedVoiceURI)
-      || voices.find(v => (v.lang || '').toLowerCase().startsWith('ar'))
-      || null;
+    const arVoices = getArabicVoices();
+    if (!arVoices.length) return null;
+    return arVoices.find(v => v.voiceURI === state.selectedVoiceURI)
+      || arVoices.find(v => /naayf|hamed|salma|maged|tariq|google|natural/i.test(v.name))
+      || arVoices[0];
   }
 
   function clearSpeakingHighlight() {
     $$('.speaking-active').forEach(el => el.classList.remove('speaking-active'));
   }
 
+  function cleanArabicForSpeech(text) {
+    return String(text || '')
+      .replace(/\[\d+\]/g, ' ')
+      .replace(/[﴿﴾۝]/g, ' ')
+      .replace(/\s+/g, ' ')
+      .trim();
+  }
+
+  function splitArabicChunks(text, maxLen = 155) {
+    const cleaned = cleanArabicForSpeech(text);
+    if (!cleaned) return [];
+    if (cleaned.length <= maxLen) return [cleaned];
+    const parts = cleaned.split(/(?<=[.،؛!؟:\n])\s+/);
+    const chunks = [];
+    let buf = '';
+    for (const part of parts) {
+      if (!part) continue;
+      if ((buf ? `${buf} ${part}` : part).length <= maxLen) {
+        buf = buf ? `${buf} ${part}` : part;
+      } else {
+        if (buf) {
+          chunks.push(buf);
+          buf = '';
+        }
+        if (part.length <= maxLen) {
+          buf = part;
+        } else {
+          const words = part.split(/\s+/);
+          for (const w of words) {
+            if ((buf ? `${buf} ${w}` : w).length <= maxLen) {
+              buf = buf ? `${buf} ${w}` : w;
+            } else {
+              if (buf) chunks.push(buf);
+              buf = w;
+            }
+          }
+        }
+      }
+    }
+    if (buf) chunks.push(buf);
+    return chunks;
+  }
+
+  let ttsTimer = null;
   function stopTTS() {
+    if (ttsTimer) {
+      clearTimeout(ttsTimer);
+      ttsTimer = null;
+    }
     state.ttsQueue = [];
     state.ttsActive = false;
     clearSpeakingHighlight();
     if ('speechSynthesis' in window) window.speechSynthesis.cancel();
     $('#ttsStopBtn')?.classList.add('hidden');
-    if ($('#ttsStatusText')) $('#ttsStatusText').textContent = 'Sedia membaca teks Arab';
+    const all = ('speechSynthesis' in window) ? (window.speechSynthesis.getVoices() || []) : [];
+    syncTtsAvailabilityUI(all.length, all.filter(isArabicVoice).length);
+  }
+
+  function openTtsGuideModal() {
+    openDialog($('#ttsGuideModal'));
   }
 
   function speakNextInQueue() {
@@ -3783,29 +3883,65 @@
         el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
       }
     }
+    const statusEl = $('#ttsStatusText');
+    if (statusEl) {
+      statusEl.classList.remove('is-warn');
+      statusEl.textContent = `Sedang membaca (${state.ttsQueue.length + 1} segmen Arab)...`;
+    }
     const utt = new SpeechSynthesisUtterance(text);
-    utt.lang = 'ar-SA';
-    utt.rate = state.ttsRate;
     const voice = getActiveVoice();
+    utt.lang = (voice && voice.lang) ? voice.lang : 'ar-SA';
+    utt.rate = state.ttsRate;
     if (voice) utt.voice = voice;
     utt.onend = () => { if (state.ttsActive) speakNextInQueue(); };
-    utt.onerror = () => stopTTS();
+    utt.onerror = (ev) => {
+      const errCode = ev && ev.error ? String(ev.error) : '';
+      const wasActive = state.ttsActive;
+      stopTTS();
+      if (wasActive && errCode !== 'canceled' && errCode !== 'interrupted') {
+        if (statusEl) {
+          statusEl.textContent = 'Suara Arab tiada / tidak dapat dimainkan pada peranti ini';
+          statusEl.classList.add('is-warn');
+        }
+        openTtsGuideModal();
+      }
+    };
     window.speechSynthesis.speak(utt);
   }
 
   function speakArabicQueue(items) {
     if (!('speechSynthesis' in window)) {
-      announceStatus('Pelayar anda tidak menyokong Web Speech API.');
+      announceStatus('Pelayar anda tidak menyokong bacaan suara Arab.');
+      openTtsGuideModal();
+      return;
+    }
+    const all = window.speechSynthesis.getVoices() || [];
+    const arVoices = all.filter(isArabicVoice);
+    if (all.length > 0 && arVoices.length === 0) {
+      syncTtsAvailabilityUI(all.length, 0);
+      announceStatus('Suara Arab belum dipasang pada peranti ini. Sila ikut panduan pengaktifan.');
+      openTtsGuideModal();
       return;
     }
     pauseMusicBox('Dijeda (Bacaan Arab aktif)');
     stopTTS();
-    state.ttsQueue = items.filter(i => i && i.text);
+    const chunked = [];
+    for (const item of items) {
+      if (!item || !item.text) continue;
+      const parts = splitArabicChunks(item.text, 155);
+      for (const p of parts) {
+        chunked.push({ text: p, blockId: item.blockId || null });
+      }
+    }
+    state.ttsQueue = chunked;
     if (!state.ttsQueue.length) return;
     state.ttsActive = true;
     $('#ttsStopBtn').classList.remove('hidden');
-    $('#ttsStatusText').textContent = `Sedang membaca (${state.ttsQueue.length} segmen Arab)...`;
-    speakNextInQueue();
+    $('#ttsStatusText').textContent = `Menyediakan bacaan (${state.ttsQueue.length} segmen Arab)...`;
+    ttsTimer = setTimeout(() => {
+      ttsTimer = null;
+      if (state.ttsActive) speakNextInQueue();
+    }, 45);
   }
 
   /* ================== TOPBAR NAV HORIZONTAL SCROLL ================== */
@@ -4249,6 +4385,9 @@
       speakArabicQueue(queue);
     });
     $('#ttsStopBtn').addEventListener('click', stopTTS);
+    $('#ttsHelpBtn')?.addEventListener('click', openTtsGuideModal);
+    $('#closeTtsGuideModal')?.addEventListener('click', () => closeDialog($('#ttsGuideModal')));
+    $('#footerCloseTtsGuideModal')?.addEventListener('click', () => closeDialog($('#ttsGuideModal')));
     $('#arVoiceSelect').addEventListener('change', (e) => {
       state.selectedVoiceURI = e.target.value;
       safeStorageSet(STORAGE_KEYS.arVoice, state.selectedVoiceURI);
@@ -4559,6 +4698,10 @@
     if ('speechSynthesis' in window) {
       populateArabicVoices();
       window.speechSynthesis.onvoiceschanged = populateArabicVoices;
+      setTimeout(populateArabicVoices, 350);
+      setTimeout(populateArabicVoices, 1200);
+    } else {
+      syncTtsAvailabilityUI(0, 0);
     }
 
     const urlTab = new URLSearchParams(window.location.search).get('tab');
