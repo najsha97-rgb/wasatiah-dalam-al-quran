@@ -824,7 +824,7 @@
 
     container.querySelectorAll('[data-speak-text]').forEach(btn => {
       btn.addEventListener('click', () => {
-        speakArabicQueue([{ text: btn.dataset.speakText, blockId: btn.dataset.speakBlock }]);
+        speakArabicQueue([{ text: btn.dataset.speakText, blockId: btn.dataset.speakBlock, audioKey: btn.dataset.speakBlock }]);
       });
     });
 
@@ -834,9 +834,9 @@
         const found = getFlatSubtopics('all').find(x => x.st.id === sid);
         if (found) {
           const queue = [];
-          if (found.st.titleAr) queue.push({ text: found.st.titleAr, blockId: null });
+          if (found.st.titleAr) queue.push({ text: found.st.titleAr, blockId: null, audioKey: `title-${found.st.id}` });
           found.st.arabicBlocks.forEach((a, bi) => {
-            if (a.ar) queue.push({ text: a.ar, blockId: `blk-${found.st.id}-${bi}` });
+            if (a.ar) queue.push({ text: a.ar, blockId: `blk-${found.st.id}-${bi}`, audioKey: `blk-${found.st.id}-${bi}` });
           });
           speakArabicQueue(queue);
         }
@@ -1496,7 +1496,7 @@
         <p class="card-ar" dir="rtl" lang="ar">${escHtml(state.showTashkil ? item.ar : stripTashkil(item.ar))}</p>
         <p>${escHtml(item.bm)}</p>
         <div class="quote-actions">
-          <button type="button" class="ar-speak-btn" data-speak-quote="${escHtml(item.ar)}">
+          <button type="button" class="ar-speak-btn" data-speak-quote="${escHtml(item.ar)}" data-quote-id="${escHtml(item.id || String(idx))}">
             ${svgIcon('i-volume', 'ic ic-sm')} Dengar Arab
           </button>
           <button type="button" class="quote-copy-btn" data-copy-quote="${escHtml(item.id || String(idx))}">
@@ -1506,7 +1506,11 @@
       </article>
     `).join('') || '<div class="empty-state">Tiada mutiara kata sepadan.</div>';
     box.querySelectorAll('[data-speak-quote]').forEach(btn => {
-      btn.addEventListener('click', () => speakArabicQueue([{ text: btn.dataset.speakQuote, blockId: null }]));
+      btn.addEventListener('click', () => speakArabicQueue([{
+        text: btn.dataset.speakQuote,
+        blockId: null,
+        audioKey: btn.dataset.quoteId ? `quote-${btn.dataset.quoteId}` : null,
+      }]));
     });
     const copyMap = new Map(filtered.map((item, idx) => [String(item.id || idx), item]));
     box.querySelectorAll('[data-copy-quote]').forEach(btn => {
@@ -3727,7 +3731,24 @@
     });
   }
 
-  /* ================== ARABIC TTS ================== */
+  /* ================== ARABIC TTS (HYBRID R2 MP3 + WEB SPEECH) ================== */
+  const R2_AUDIO_BASE = 'https://pub-b787df2470f24616a37ee7897414a45b.r2.dev/22-wasatiah-salabiy';
+  let r2AudioKeys = new Set();
+  const ttsAudio = new Audio();
+  ttsAudio.preload = 'auto';
+
+  async function loadR2AudioManifest() {
+    try {
+      const resp = await fetch(`${R2_AUDIO_BASE}/manifest.json?t=${Date.now()}`, { cache: 'no-store' });
+      if (!resp.ok) return;
+      const payload = await resp.json();
+      if (payload && Array.isArray(payload.keys)) {
+        r2AudioKeys = new Set(payload.keys);
+        populateArabicVoices();
+      }
+    } catch (_) {}
+  }
+
   function isArabicVoice(v) {
     if (!v) return false;
     const lang = String(v.lang || '').toLowerCase();
@@ -3745,15 +3766,22 @@
   function syncTtsAvailabilityUI(allCount, arCount) {
     const statusEl = $('#ttsStatusText');
     const helpBtn = $('#ttsHelpBtn');
+    const hasR2 = r2AudioKeys.size > 0;
     const missing = allCount > 0 && arCount === 0;
-    if (helpBtn) helpBtn.classList.toggle('is-needed', missing);
+    if (helpBtn) helpBtn.classList.toggle('is-needed', missing && !hasR2);
     if (!state.ttsActive && statusEl) {
-      if (!('speechSynthesis' in window)) {
+      if (hasR2 && (!('speechSynthesis' in window) || missing)) {
+        statusEl.textContent = `Audio R2 Neural aktif (${r2AudioKeys.size} segmen sedia)`;
+        statusEl.classList.remove('is-warn');
+      } else if (!('speechSynthesis' in window)) {
         statusEl.textContent = 'Pelayar tidak menyokong bacaan suara';
         statusEl.classList.add('is-warn');
       } else if (missing) {
         statusEl.textContent = 'Suara Arab gagal/tiada — guna Chrome/Firefox/Edge atau lihat Panduan';
         statusEl.classList.add('is-warn');
+      } else if (hasR2) {
+        statusEl.textContent = `Sedia membaca teks Arab (R2 Neural + Sistem)`;
+        statusEl.classList.remove('is-warn');
       } else {
         statusEl.textContent = 'Sedia membaca teks Arab';
         statusEl.classList.remove('is-warn');
@@ -3763,6 +3791,10 @@
 
   function populateArabicVoices() {
     if (!('speechSynthesis' in window)) {
+      const sel = $('#arVoiceSelect');
+      if (sel && r2AudioKeys.size > 0) {
+        sel.innerHTML = '<option value="">Audio Awan R2 (Hamed ar-SA)</option>';
+      }
       syncTtsAvailabilityUI(0, 0);
       return;
     }
@@ -3781,6 +3813,8 @@
             state.selectedVoiceURI = preferred.voiceURI;
           }
         }
+      } else if (r2AudioKeys.size > 0) {
+        sel.innerHTML = '<option value="">Audio Awan R2 (Hamed ar-SA)</option>';
       } else {
         sel.innerHTML = all.length
           ? '<option value="">Tiada suara Arab dikesan (Cuba ar-SA)</option>'
@@ -3846,6 +3880,18 @@
   }
 
   let ttsTimer = null;
+  function stopR2Audio() {
+    ttsAudio.onended = null;
+    ttsAudio.onerror = null;
+    try {
+      ttsAudio.pause();
+      if (ttsAudio.getAttribute('src')) {
+        ttsAudio.removeAttribute('src');
+        ttsAudio.load();
+      }
+    } catch (_) {}
+  }
+
   function stopTTS() {
     if (ttsTimer) {
       clearTimeout(ttsTimer);
@@ -3854,6 +3900,7 @@
     state.ttsQueue = [];
     state.ttsActive = false;
     clearSpeakingHighlight();
+    stopR2Audio();
     if ('speechSynthesis' in window) window.speechSynthesis.cancel();
     $('#ttsStopBtn')?.classList.add('hidden');
     const all = ('speechSynthesis' in window) ? (window.speechSynthesis.getVoices() || []) : [];
@@ -3871,8 +3918,9 @@
       return;
     }
     const item = state.ttsQueue.shift();
+    const audioUrl = item.audioUrl || null;
     const text = String(item.text || '').trim();
-    if (!text) {
+    if (!audioUrl && !text) {
       speakNextInQueue();
       return;
     }
@@ -3884,6 +3932,45 @@
       }
     }
     const statusEl = $('#ttsStatusText');
+
+    if (audioUrl) {
+      if (statusEl) {
+        statusEl.classList.remove('is-warn');
+        statusEl.textContent = `Sedang membaca R2 Neural (${state.ttsQueue.length + 1} segmen)...`;
+      }
+      stopR2Audio();
+      ttsAudio.src = audioUrl;
+      ttsAudio.playbackRate = state.ttsRate || 0.95;
+      ttsAudio.onended = () => { if (state.ttsActive) speakNextInQueue(); };
+      ttsAudio.onerror = () => {
+        if (!state.ttsActive) return;
+        const fallback = item.fallbackText ? splitArabicChunks(item.fallbackText, 155) : [];
+        if (fallback.length && 'speechSynthesis' in window && getArabicVoices().length) {
+          const rest = state.ttsQueue;
+          state.ttsQueue = fallback.map(p => ({ text: p, blockId: item.blockId || null })).concat(rest);
+          speakNextInQueue();
+          return;
+        }
+        stopTTS();
+        if (statusEl) {
+          statusEl.textContent = 'Gagal memuat audio Arab dari R2 — semak sambungan internet.';
+          statusEl.classList.add('is-warn');
+        }
+      };
+      const playPromise = ttsAudio.play();
+      if (playPromise && typeof playPromise.catch === 'function') {
+        playPromise.catch(() => {
+          if (ttsAudio.onerror) ttsAudio.onerror();
+        });
+      }
+      return;
+    }
+
+    if (!('speechSynthesis' in window)) {
+      stopTTS();
+      openTtsGuideModal();
+      return;
+    }
     if (statusEl) {
       statusEl.classList.remove('is-warn');
       statusEl.textContent = `Sedang membaca (${state.ttsQueue.length + 1} segmen Arab)...`;
@@ -3910,27 +3997,39 @@
   }
 
   function speakArabicQueue(items) {
-    if (!('speechSynthesis' in window)) {
-      announceStatus('Pelayar anda tidak menyokong bacaan suara Arab.');
-      openTtsGuideModal();
-      return;
-    }
-    const all = window.speechSynthesis.getVoices() || [];
-    const arVoices = all.filter(isArabicVoice);
-    if (all.length > 0 && arVoices.length === 0) {
-      syncTtsAvailabilityUI(all.length, 0);
-      announceStatus('Suara Arab belum diaktifkan atau disekat pelayar (Samsung/Mi Browser). Sila ikut panduan.');
-      openTtsGuideModal();
-      return;
+    const canR2 = item => Boolean(item && item.audioKey && r2AudioKeys.has(item.audioKey));
+    const hasAnyR2 = (items || []).some(canR2);
+    if (!hasAnyR2) {
+      if (!('speechSynthesis' in window)) {
+        announceStatus('Pelayar anda tidak menyokong bacaan suara Arab.');
+        openTtsGuideModal();
+        return;
+      }
+      const all = window.speechSynthesis.getVoices() || [];
+      const arVoices = all.filter(isArabicVoice);
+      if (all.length > 0 && arVoices.length === 0) {
+        syncTtsAvailabilityUI(all.length, 0);
+        announceStatus('Suara Arab belum diaktifkan atau disekat pelayar (Samsung/Mi Browser). Sila ikut panduan.');
+        openTtsGuideModal();
+        return;
+      }
     }
     pauseMusicBox('Dijeda (Bacaan Arab aktif)');
     stopTTS();
     const chunked = [];
     for (const item of items) {
       if (!item || !item.text) continue;
-      const parts = splitArabicChunks(item.text, 155);
-      for (const p of parts) {
-        chunked.push({ text: p, blockId: item.blockId || null });
+      if (canR2(item)) {
+        chunked.push({
+          audioUrl: `${R2_AUDIO_BASE}/${encodeURIComponent(item.audioKey)}.mp3`,
+          blockId: item.blockId || null,
+          fallbackText: item.text,
+        });
+      } else {
+        const parts = splitArabicChunks(item.text, 155);
+        for (const p of parts) {
+          chunked.push({ text: p, blockId: item.blockId || null });
+        }
       }
     }
     state.ttsQueue = chunked;
@@ -3938,10 +4037,14 @@
     state.ttsActive = true;
     $('#ttsStopBtn').classList.remove('hidden');
     $('#ttsStatusText').textContent = `Menyediakan bacaan (${state.ttsQueue.length} segmen Arab)...`;
-    ttsTimer = setTimeout(() => {
-      ttsTimer = null;
-      if (state.ttsActive) speakNextInQueue();
-    }, 45);
+    if (state.ttsQueue[0].audioUrl) {
+      speakNextInQueue();
+    } else {
+      ttsTimer = setTimeout(() => {
+        ttsTimer = null;
+        if (state.ttsActive) speakNextInQueue();
+      }, 45);
+    }
   }
 
   /* ================== TOPBAR NAV HORIZONTAL SCROLL ================== */
@@ -4378,9 +4481,9 @@
     $('#ttsChapterBtn').addEventListener('click', () => {
       const st = DATA.chapters[state.chIdx].subtopics[state.stIdx];
       const queue = [];
-      if (st.titleAr) queue.push({ text: st.titleAr, blockId: null });
+      if (st.titleAr) queue.push({ text: st.titleAr, blockId: null, audioKey: `title-${st.id}` });
       st.arabicBlocks.forEach((a, bi) => {
-        if (a.ar) queue.push({ text: a.ar, blockId: `blk-${st.id}-${bi}` });
+        if (a.ar) queue.push({ text: a.ar, blockId: `blk-${st.id}-${bi}`, audioKey: `blk-${st.id}-${bi}` });
       });
       speakArabicQueue(queue);
     });
@@ -4397,6 +4500,7 @@
         state.ttsRate = parseFloat(btn.dataset.rate);
         safeStorageSet(STORAGE_KEYS.arRate, String(state.ttsRate));
         $$('.speed-btn').forEach(x => x.classList.toggle('active', x === btn));
+        if (ttsAudio && !ttsAudio.paused) ttsAudio.playbackRate = state.ttsRate || 0.95;
       });
     });
 
@@ -4695,6 +4799,7 @@
       try { fn(); } catch (err) { console.error('Render error in', fn.name, err); }
     });
 
+    loadR2AudioManifest();
     if ('speechSynthesis' in window) {
       populateArabicVoices();
       window.speechSynthesis.onvoiceschanged = populateArabicVoices;
