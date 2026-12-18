@@ -1,4 +1,4 @@
-const CACHE_NAME = 'wasatiah-salabiy-v12-r2';
+const CACHE_NAME = 'wasatiah-salabiy-v12-r2-pbi-buku';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -34,6 +34,7 @@ const CORE_ASSETS = [
   './fonts/amiri-latin-400.woff2',
   './fonts/amiri-latin-700.woff2',
   './fonts/amiri-quran.ttf',
+  './Gagasan_Ummah_Fadhilah_Kuasa_Nasional_dan_PBI.pdf',
 ];
 
 self.addEventListener('install', (event) => {

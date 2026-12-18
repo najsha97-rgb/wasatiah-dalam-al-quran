@@ -1,6 +1,6 @@
 /**
  * Cloudflare Pages Function: POST /api/ask
- * Menjawab soalan pengguna berasaskan kitab "Al-Wasaṭiyyah fī al-Qur’ān al-Karīm"
+ * Menjawab soalan pengguna berasaskan buku "Al-Wasaṭiyyah fī al-Qur’ān al-Karīm"
  * karya Dr. ‘Alī Muḥammad Muḥammad al-Ṣallābī menggunakan Gemini Interactions API.
  */
 
@@ -22,7 +22,7 @@ const STRICT_SYSTEM_INSTRUCTION = [
   '1. Jawab HANYA berdasarkan petikan teks yang dibekalkan dalam mesej pengguna. DILARANG menambah fakta, dalil, hukum, atau maklumat luar yang tiada dalam petikan tersebut.',
   '2. Gunakan Bahasa Melayu akademik yang jelas, teratur, dan tepat mengikut istilah piawaian JAKIM–DBP yang terdapat dalam petikan.',
   '3. Sertakan rujukan sumber bagi setiap isi penting dalam kurungan siku mengikut label petikan yang diberi, contohnya: [Juzuk 1 · Bab 2 • Nama Subtopik, Hlm. ...].',
-  '4. Jika petikan yang dibekalkan tidak mengandungi jawapan kepada soalan, nyatakan dengan jujur: "Maklumat khusus mengenai perkara ini tidak ditemui dalam petikan yang dipadankan daripada kitab Al-Wasaṭiyyah fī al-Qur’ān al-Karīm." Jangan meneka atau mereka jawapan.',
+  '4. Jika petikan yang dibekalkan tidak mengandungi jawapan kepada soalan, nyatakan dengan jujur: "Maklumat khusus mengenai perkara ini tidak ditemui dalam petikan yang dipadankan daripada buku Al-Wasaṭiyyah fī al-Qur’ān al-Karīm." Jangan meneka atau mereka jawapan.',
   '5. Susun jawapan secara ringkas dan mudah dibaca.'
 ].join('\n');
 
@@ -30,10 +30,10 @@ const HYBRID_SYSTEM_INSTRUCTION = [
   BOOK_HEADER,
   '',
   'PERATURAN WAJIB (MOD BUKU + HURAIAN LUAS):',
-  '1. Sentiasa bezakan secara telus antara kandungan asal kitab Al-Wasaṭiyyah fī al-Qur’ān al-Karīm dengan huraian tambahan AI.',
-  '2. Jika terdapat petikan yang relevan daripada kitab, mulakan jawapan dengan bahagian bertajuk **Berdasarkan Teks Kitab:** dan jelaskan isi berkaitan berserta rujukan sumber dalam kurungan siku seperti [Juzuk 1 · Bab 2 • Nama Subtopik, Hlm. ...]. Jangan dakwa sesuatu itu daripada kitab jika tiada dalam petikan.',
-  '3. Selepas itu (atau terus jika tiada petikan kitab yang sepadan), sediakan bahagian bertajuk **Huraian Lanjutan & Aplikasi (Pengetahuan AI):** untuk memberi penjelasan lebih luas, contoh aplikasi harian/semasa, definisi sokongan, atau jawapan terus kepada soalan pengguna secara beradab, ilmiah, dan selari dengan manhaj wasaṭiyyah al-Quran.',
-  '4. Jika tiada petikan kitab yang berkaitan langsung dengan soalan, nyatakan secara ringkas di awal: *"Tiada petikan langsung ditemui dalam kitab bagi soalan ini,"* sebelum memberikan **Huraian Lanjutan & Aplikasi (Pengetahuan AI):**.',
+  '1. Sentiasa bezakan secara telus antara kandungan asal buku Al-Wasaṭiyyah fī al-Qur’ān al-Karīm dengan huraian tambahan AI.',
+  '2. Jika terdapat petikan yang relevan daripada buku, mulakan jawapan dengan bahagian bertajuk **Berdasarkan Teks Buku:** dan jelaskan isi berkaitan berserta rujukan sumber dalam kurungan siku seperti [Juzuk 1 · Bab 2 • Nama Subtopik, Hlm. ...]. Jangan dakwa sesuatu itu daripada kitab jika tiada dalam petikan.',
+  '3. Selepas itu (atau terus jika tiada petikan buku yang sepadan), sediakan bahagian bertajuk **Huraian Lanjutan & Aplikasi (Pengetahuan AI):** untuk memberi penjelasan lebih luas, contoh aplikasi harian/semasa, definisi sokongan, atau jawapan terus kepada soalan pengguna secara beradab, ilmiah, dan selari dengan manhaj wasaṭiyyah al-Quran.',
+  '4. Jika tiada petikan buku yang berkaitan langsung dengan soalan, nyatakan secara ringkas di awal: *"Tiada petikan langsung ditemui dalam buku bagi soalan ini,"* sebelum memberikan **Huraian Lanjutan & Aplikasi (Pengetahuan AI):**.',
   '5. Gunakan Bahasa Melayu yang jelas, mesra pembaca, berhemah, dan teratur.'
 ].join('\n');
 
@@ -128,7 +128,7 @@ export async function onRequestPost(context) {
 
   const userPrompt = mode === 'strict'
     ? [
-        'Berikut ialah petikan teks daripada kitab Al-Wasaṭiyyah fī al-Qur’ān al-Karīm yang dipadankan:',
+        'Berikut ialah petikan teks daripada buku Al-Wasaṭiyyah fī al-Qur’ān al-Karīm yang dipadankan:',
         '',
         contextBlock,
         '',
@@ -137,13 +137,13 @@ export async function onRequestPost(context) {
         'Sila jawab soalan di atas berpandukan petikan-petikan ini sahaja berserta rujukan sumbernya.'
       ].join('\n')
     : [
-        'Berikut ialah petikan teks daripada kitab Al-Wasaṭiyyah fī al-Qur’ān al-Karīm (termasuk glosari/modul/mutiara kata) yang dipadankan:',
+        'Berikut ialah petikan teks daripada buku Al-Wasaṭiyyah fī al-Qur’ān al-Karīm (termasuk glosari/modul/mutiara kata) yang dipadankan:',
         '',
         contextBlock,
         '',
         `SOALAN PENGGUNA: ${question}`,
         '',
-        'Sila jawab dengan mengutamakan rujukan teks kitab jika berkaitan, diikuti bahagian Huraian Lanjutan & Aplikasi (Pengetahuan AI) yang jelas dan tersusun.'
+        'Sila jawab dengan mengutamakan rujukan teks buku jika berkaitan, diikuti bahagian Huraian Lanjutan & Aplikasi (Pengetahuan AI) yang jelas dan tersusun.'
       ].join('\n');
 
   const model = sanitizeText(env?.GEMINI_MODEL, 64) || DEFAULT_MODEL;

@@ -39402,7 +39402,7 @@ window.WASATIAH_SALABIY_DATA = {
           "titleAr": "قَائِمَةُ الْمَصَادِرِ وَالْمَرَاجِعِ (١٩٨ مَرْجِعًا)",
           "status": "complete",
           "footnoteNums": [],
-          "summary": "Senarai rasmi 198 sumber dan rujukan utama yang digunakan oleh Dr. ‘Alī Muḥammad Muḥammad al-Ṣallābī dalam menyusun kitab al-Wasaṭiyyah fī al-Qur’ān al-Karīm, dimulai dengan al-Quran al-Karim serta merangkumi kitab tafsir, hadis, akidah, fikah, sejarah, bahasa Arab, perbandingan agama dan karya pemikiran Islam moden.",
+          "summary": "Senarai rasmi 198 sumber dan rujukan utama yang digunakan oleh Dr. ‘Alī Muḥammad Muḥammad al-Ṣallābī dalam menyusun buku al-Wasaṭiyyah fī al-Qur’ān al-Karīm, dimulai dengan al-Quran al-Karim serta merangkumi kitab tafsir, hadis, akidah, fikah, sejarah, bahasa Arab, perbandingan agama dan karya pemikiran Islam moden.",
           "keyPoints": [
             "Rujukan primer tertinggi dimulakan dengan al-Quran al-Karim, diikuti ratusan sumber tafsir muktabar seperti al-Ṭabarī, Ibnu Katsīr, al-Qurṭubī, al-Rāzī, al-Alūsī, al-Qāsimī, al-Sa‘dī dan al-Syanqīṭī.",
             "Khazanah hadis dan syarahnya merangkumi Ṣaḥīḥ al-Bukhārī, Ṣaḥīḥ Muslim, Sunan Abī Dāwūd, Sunan al-Tirmidzī, Sunan al-Dārimī, Muwaṭṭa’ Mālik, al-Mustadrak, Fatḥ al-Bārī dan Tuḥfah al-Aḥwadzī.",
@@ -41539,7 +41539,7 @@ window.WASATIAH_SALABIY_DATA = {
     {
       "chapterGroup": "m",
       "subRef": "0.1",
-      "q": "Apakah tema induk yang dikupas dalam kitab *Al-Wasaṭiyyah fī al-Qur’ān al-Karīm* karya Dr. ‘Alī Muḥammad al-Ṣallābī?",
+      "q": "Apakah tema induk yang dikupas dalam buku *Al-Wasaṭiyyah fī al-Qur’ān al-Karīm* karya Dr. ‘Alī Muḥammad al-Ṣallābī?",
       "options": [
         "Manhaj pertengahan al-Quran merentasi takrif, akidah, ibadah, akhlak dan syariat",
         "Sejarah kejatuhan empayar Uthmaniyah semata-mata",
@@ -42085,7 +42085,7 @@ window.WASATIAH_SALABIY_DATA = {
     {
       "chapterGroup": "ref",
       "subRef": "5.1",
-      "q": "Siapakah pengarang kitab *al-Minhāj al-Qur’ānī fī al-Tasyrī‘* yang banyak dikutip dalam Juzuk Ketiga mengenai ibadah, akhlak dan perundangan?",
+      "q": "Siapakah pengarang buku *al-Minhāj al-Qur’ānī fī al-Tasyrī‘* yang banyak dikutip dalam Juzuk Ketiga mengenai ibadah, akhlak dan perundangan?",
       "options": [
         "Dr. ‘Abd al-Sattār Fatḥullāh Sa‘īd",
         "Imam Mālik bin Anas",
@@ -42111,7 +42111,7 @@ window.WASATIAH_SALABIY_DATA = {
     {
       "chapterGroup": "ref",
       "subRef": "5.1",
-      "q": "Mengapakah bibliografi kitab ini turut menyenaraikan sumber kitab-kitab Taurat, Injil, Talmud serta karya penulis Barat?",
+      "q": "Mengapakah bibliografi buku ini turut menyenaraikan sumber kitab-kitab Taurat, Injil, Talmud serta karya penulis Barat?",
       "options": [
         "Untuk menggantikan al-Quran sebagai sumber hukum",
         "Sebagai rujukan perbandingan ilmiah dan bukti dokumentasi apabila membahaskan penyelewengan serta perbandingan tamadun",
@@ -54098,14 +54098,14 @@ window.WASATIAH_SALABIY_DATA = {
     {
       "era": "moden",
       "dates": "Lahir 1963 M",
-      "citations": "Pengarang Keseluruhan Kitab",
+      "citations": "Pengarang Keseluruhan Buku",
       "nameAr": "الدُّكْتُورُ عَلِيٌّ مُحَمَّدٌ الصَّلَّابِيُّ",
       "name": "Dr. ‘Alī Muḥammad Muḥammad al-Ṣallābī",
       "field": "Tafsir Tematik, Pemikiran Islam & Sejarah Peradaban",
       "mainWorks": "Al-Wasaṭiyyah fī al-Qur’ān al-Karīm, Siri al-Khulafā’ al-Rāsyidūn, Fiqh al-Tamkīn",
       "bio": "Ulama dan sejarawan kontemporari berasal dari Benghazi, Libya; menamatkan pengajian sarjana muda di Universiti Islam Madinah dan memperoleh ijazah sarjana serta kedoktoran di Universiti Islam Omdurman, Sudan.",
       "contribution": "Menyusun ensiklopedia *Al-Wasaṭiyyah fī al-Qur’ān al-Karīm* yang memetakan prinsip kesederhanaan wahyu merentasi akidah, ibadah, akhlak dan perundangan secara sistematik.",
-      "category": "Pengarang Kitab",
+      "category": "Pengarang Buku",
       "isUlama": true
     },
     {
@@ -54221,7 +54221,7 @@ window.WASATIAH_SALABIY_DATA = {
       "field": "Akidah Salaf, Usul Fikah, Maqāṣid & Tazkiyah",
       "mainWorks": "Iqtiḍā’ al-Ṣirāṭ al-Mustaqīm, al-Tadmuriyyah, Dar’ Ta‘āruḍ al-‘Aql wa al-Naql, Majmū‘ al-Fatāwā",
       "bio": "Tokoh mujaddid agung dari Harran/Damsyik yang membela kesucian akidah Ahli Sunnah wal Jamaah di tengah-tengah pertembungan falsafah, bidaah dan ancaman luar.",
-      "contribution": "Rumusan beliau tentang hakikat ibadah yang menyeluruh, jalan tengah antara penafian dan penyerupaan sifat Tuhan serta takrif *al-Ṣirāṭ al-Mustaqīm* menjadi tulang belakang kitab ini.",
+      "contribution": "Rumusan beliau tentang hakikat ibadah yang menyeluruh, jalan tengah antara penafian dan penyerupaan sifat Tuhan serta takrif *al-Ṣirāṭ al-Mustaqīm* menjadi tulang belakang buku ini.",
       "category": "Mujaddid & Tokoh Akidah",
       "isUlama": true
     },

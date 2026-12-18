@@ -2,7 +2,7 @@
   "id": "./",
   "name": "Al-Wasaṭiyyah fī al-Qur’ān al-Karīm · الْوَسَطِيَّةُ فِي الْقُرْآنِ الْكَرِيمِ",
   "short_name": "Wasatiah al-Quran",
-  "description": "Aplikasi Web Progresif (PWA) dwibahasa Arab-Melayu bagi kitab Al-Wasaṭiyyah fī al-Qur’ān al-Karīm karya Dr. ‘Alī Muḥammad Muḥammad al-Ṣallābī (512 halaman).",
+  "description": "Aplikasi Web Progresif (PWA) dwibahasa Arab-Melayu bagi buku Al-Wasaṭiyyah fī al-Qur’ān al-Karīm karya Dr. ‘Alī Muḥammad Muḥammad al-Ṣallābī (512 halaman).",
   "start_url": "./",
   "display": "standalone",
   "orientation": "any",

@@ -1012,7 +1012,7 @@
             <div class="exec-umkn-callout">
               <div>
                 <strong>Sumbangan Utama kepada Ummah Fadhilah (UM), Kuasa Nasional (KN) &amp; Peradaban Baru Islam (PBI)</strong>
-                <span>Lihat pemetaan peranan kitab Al-Wasaṭiyyah fī al-Qur’ān al-Karīm dalam membina umat pertengahan, ketahanan institusi, dan tajdid peradaban.</span>
+                <span>Lihat pemetaan peranan buku Al-Wasaṭiyyah fī al-Qur’ān al-Karīm dalam membina umat pertengahan, ketahanan institusi, dan tajdid peradaban.</span>
               </div>
               <button type="button" class="ctrl-btn primary" id="execOpenPeradabanBtn">${svgIcon('i-globe', 'ic ic-sm')} Terokai UM · KN · PBI</button>
             </div>
@@ -1048,7 +1048,7 @@
         `;
       }
     } else {
-      html += `<h3 class="sub-section-title">Semua ${DATA.meta.totalSubtopics} Ringkasan &amp; Intipati Subtopik Kitab Al-Wasaṭiyyah fī al-Qur’ān al-Karīm</h3>`;
+      html += `<h3 class="sub-section-title">Semua ${DATA.meta.totalSubtopics} Ringkasan &amp; Intipati Subtopik Buku Al-Wasaṭiyyah fī al-Qur’ān al-Karīm</h3>`;
     }
 
     const items = [];
@@ -1218,6 +1218,12 @@
           ${p.actionKeys.map(k => `<li>${formatRichSnippet(k)}</li>`).join('')}
         </ul>
       </div>
+      <div class="doc-download-row" style="margin-top:0.25rem;">
+        <a href="./Gagasan_Ummah_Fadhilah_Kuasa_Nasional_dan_PBI.pdf" target="_blank" rel="noopener" class="doc-pill-btn gold">
+          ${svgIcon('i-file', 'ic ic-sm')}
+          <span><strong>Dokumen Am PDF (.pdf · 425 KB)</strong><small>Gagasan Ummah Fadhilah, Kuasa Nasional &amp; Peradaban Baru Islam</small></span>
+        </a>
+      </div>
       <div class="panel-footer-nav panel-footer-modal">
         <button type="button" class="ctrl-btn" id="peradabanHomeBtn" title="Tutup &amp; Kembali ke Paparan Utama (Home)" aria-label="Kembali ke Paparan Utama (Home)">
           ${svgIcon('i-home', 'ic')} Home
@@ -1285,7 +1291,7 @@
 
     body.innerHTML = `
       <div class="translit-intro">
-        <h2>Piawaian Transliterasi Arab–Rumi <em>Kitab Al-Wasaṭiyyah fī al-Qur’ān al-Karīm</em></h2>
+        <h2>Piawaian Transliterasi Arab–Rumi <em>Buku Al-Wasaṭiyyah fī al-Qur’ān al-Karīm</em></h2>
         <p>Aplikasi ini menggunakan sistem transliterasi ilmiah <strong>Akademik Nusantara / JAKIM–DBP</strong> (berasaskan jadual Library of Congress dengan penyesuaian konsonan Melayu seperti <strong>sy</strong> bagi <em>ش</em>), supaya bacaan sebutan istilah Arab, nama tokoh ulama serta judul kitab dan buku kekal tepat serta seragam dari Mukadimah hingga Juzuk 3.</p>
       </div>
 
@@ -1519,7 +1525,7 @@
         if (!item) return;
         const arTxt = state.showTashkil ? item.ar : stripTashkil(item.ar);
         const ref = item.section ? ` (${item.section})` : '';
-        const textToCopy = `${arTxt}\n\n«${item.bm}»\n— Kitab Al-Wasaṭiyyah fī al-Qur’ān al-Karīm${ref}`;
+        const textToCopy = `${arTxt}\n\n«${item.bm}»\n— Buku Al-Wasaṭiyyah fī al-Qur’ān al-Karīm${ref}`;
         let copied = false;
         try {
           if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -2937,7 +2943,7 @@
       if (subBar) subBar.hidden = true;
       if (activeBox) activeBox.hidden = true;
       box.hidden = false;
-      box.innerHTML = '<div class="empty-state">Slot Kuiz Kefahaman Kitab Al-Wasaṭiyyah fī al-Qur’ān al-Karīm sedia diisi setelah selesai terjemahan dan pengesahan soalan setiap Bahagian.</div>';
+      box.innerHTML = '<div class="empty-state">Slot Kuiz Kefahaman Buku Al-Wasaṭiyyah fī al-Qur’ān al-Karīm sedia diisi setelah selesai terjemahan dan pengesahan soalan setiap Bahagian.</div>';
       if (footerNav) footerNav.innerHTML = '';
       return;
     }
@@ -5056,7 +5062,7 @@
     askState.model = '';
 
     if (askState.answerMode === 'strict' && !passages.length) {
-      askState.error = 'Tiada petikan kata kunci yang sepadan ditemui dalam kitab bagi mod Teks Buku Sahaja. Cuba tukar ke mod "Buku + Huraian Luas (AI)" atau gunakan kata kunci lain.';
+      askState.error = 'Tiada petikan kata kunci yang sepadan ditemui dalam buku bagi mod Teks Buku Sahaja. Cuba tukar ke mod "Buku + Huraian Luas (AI)" atau gunakan kata kunci lain.';
       renderAskView();
       return;
     }
@@ -5106,8 +5112,8 @@
     const descEl = $('#askModeDesc');
     if (descEl) {
       descEl.textContent = askState.answerMode === 'hybrid'
-        ? 'Mengutamakan petikan kitab Al-Wasaṭiyyah fī al-Qur’ān al-Karīm (termasuk Glosari, Modul, Infografik & Mutiara Kata), diikuti huraian lanjutan & aplikasi semasa oleh AI secara berlabel.'
-        : 'Menjawab 100% hanya berdasarkan petikan yang ditemui dalam kitab Al-Wasaṭiyyah fī al-Qur’ān al-Karīm (termasuk Glosari, Modul & Mutiara Kata) tanpa tambahan luar.';
+        ? 'Mengutamakan petikan buku Al-Wasaṭiyyah fī al-Qur’ān al-Karīm (termasuk Glosari, Modul, Infografik & Mutiara Kata), diikuti huraian lanjutan & aplikasi semasa oleh AI secara berlabel.'
+        : 'Menjawab 100% hanya berdasarkan petikan yang ditemui dalam buku Al-Wasaṭiyyah fī al-Qur’ān al-Karīm (termasuk Glosari, Modul & Mutiara Kata) tanpa tambahan luar.';
     }
 
     const samplePrompts = [
@@ -5129,12 +5135,12 @@
       ? `<div class="ask-status-banner error">${escHtml(askState.error)}</div>`
       : '';
     const loadingHtml = askState.loading
-      ? `<div class="ask-status-banner info">Sedang menapis petikan kitab &amp; menyusun jawapan daripada Gemini...</div>`
+      ? `<div class="ask-status-banner info">Sedang menapis petikan buku &amp; menyusun jawapan daripada Gemini...</div>`
       : '';
 
     const answerTitle = (askState.usedMode || askState.answerMode) === 'strict'
-      ? 'Jawapan Ketat Berasaskan Teks Kitab'
-      : 'Jawapan Berpaksikan Kitab + Huraian AI';
+      ? 'Jawapan Ketat Berasaskan Teks Buku'
+      : 'Jawapan Berpaksikan Buku + Huraian AI';
 
     const answerHtml = askState.answer
       ? `<section class="ask-answer-card" aria-live="polite">
@@ -5148,7 +5154,7 @@
 
     const sourcesHtml = askState.sources.length
       ? `<section aria-label="Petikan Rujukan yang Dipadankan">
-          <h3 class="ask-sources-heading">Petikan Kitab yang Dirujuk (${askState.sources.length} padanan teratas — klik untuk buka sumber):</h3>
+          <h3 class="ask-sources-heading">Petikan Buku yang Dirujuk (${askState.sources.length} padanan teratas — klik untuk buka sumber):</h3>
           <div class="ask-sources-grid">
             ${askState.sources.map(s => `
               <div class="ask-source-card" role="button" tabindex="0" data-ask-tab="${escHtml(s.targetTab || 'reader')}" data-ask-ch="${s.chIdx}" data-ask-st="${s.stIdx}">
@@ -5159,7 +5165,7 @@
           </div>
         </section>`
       : (askState.answer && !askState.error
-          ? `<div class="ask-status-banner info">Tiada petikan kata kunci langsung ditemui dalam kitab bagi soalan ini; jawapan di atas dijana berdasarkan pengetahuan umum yang selari dengan manhaj wasaṭiyyah al-Quran.</div>`
+          ? `<div class="ask-status-banner info">Tiada petikan kata kunci langsung ditemui dalam buku bagi soalan ini; jawapan di atas dijana berdasarkan pengetahuan umum yang selari dengan manhaj wasaṭiyyah al-Quran.</div>`
           : '');
 
     container.innerHTML = `
@@ -5184,7 +5190,7 @@
             class="ask-textarea"
             rows="3"
             maxlength="700"
-            placeholder="Taip soalan anda tentang kandungan kitab Al-Wasaṭiyyah fī al-Qur’ān al-Karīm atau aplikasi wasaṭiyyah masa kini..."
+            placeholder="Taip soalan anda tentang kandungan buku Al-Wasaṭiyyah fī al-Qur’ān al-Karīm atau aplikasi wasaṭiyyah masa kini..."
             ${askState.loading ? 'disabled' : ''}
           >${escHtml(askState.question)}</textarea>
           <div class="ask-form-actions">
