@@ -1,5 +1,6 @@
-const CACHE_NAME = 'wasatiah-salabiy-v13-wasatiyyah';
+const CACHE_NAME = 'wasatiah-salabiy-v13-wasatiyyah-infaq';
 const CORE_ASSETS = [
+  './images/qr-infaq-duitnow.jpg',
   './',
   './index.html',
   './styles.css',
@@ -13,8 +14,7 @@ const CORE_ASSETS = [
   './images/hero-bg-dark.jpg',
   './images/hero-frontpage.jpg',
   './images/hero-frontpage-dark.jpg',
-  './images/qr-maybank-test.png',
-  './images/section-portal-masjid.jpg',
+'./images/section-portal-masjid.jpg',
   './images/section-portal-masjid.webp',
   './images/sidebar-aura-dark.svg',
   './images/sidebar-aura-light.svg',

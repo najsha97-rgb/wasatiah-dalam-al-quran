@@ -41,6 +41,149 @@
   <link rel="icon" type="image/png" href="./icons/icon-192.png" />
   <link rel="apple-touch-icon" href="./icons/icon-192.png" />
   <link rel="stylesheet" href="./styles.css?v=2_salabiy" />
+  <style id="pwa-infaq-qr-style">
+    .pwa-infaq-wrap {
+      --infaq-bg: rgba(4, 108, 78, 0.04);
+      --infaq-border: rgba(148, 106, 24, 0.24);
+      --infaq-divider: rgba(148, 106, 24, 0.24);
+      --infaq-cta: #8d6110;
+      --infaq-thanks: #1c2420;
+      --infaq-pill-bg: rgba(4, 108, 78, 0.09);
+      --infaq-pill-border: rgba(4, 108, 78, 0.28);
+      --infaq-pill-color: #065f46;
+    }
+    [data-theme="sepia"] .pwa-infaq-wrap {
+      --infaq-bg: rgba(122, 80, 9, 0.05);
+      --infaq-border: rgba(122, 80, 9, 0.25);
+      --infaq-divider: rgba(122, 80, 9, 0.25);
+      --infaq-cta: #7a5009;
+      --infaq-thanks: #3b2b18;
+      --infaq-pill-bg: rgba(122, 80, 9, 0.10);
+      --infaq-pill-border: rgba(122, 80, 9, 0.28);
+      --infaq-pill-color: #6b4306;
+    }
+    [data-theme="dark"] .pwa-infaq-wrap,
+    body.dark .pwa-infaq-wrap {
+      --infaq-bg: rgba(255, 255, 255, 0.05);
+      --infaq-border: rgba(240, 201, 101, 0.25);
+      --infaq-divider: rgba(240, 201, 101, 0.24);
+      --infaq-cta: #f0c965;
+      --infaq-thanks: #f2e8dc;
+      --infaq-pill-bg: rgba(240, 201, 101, 0.14);
+      --infaq-pill-border: rgba(240, 201, 101, 0.36);
+      --infaq-pill-color: #f0c965;
+      margin: 0.9rem auto 0;
+      padding: 0.9rem 0.2rem 0.15rem;
+      border-top: 1px dashed var(--infaq-divider);
+      display: flex;
+      justify-content: center;
+    }
+    .pwa-infaq-card {
+      width: 100%;
+      max-width: 560px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1.05rem;
+      padding: 0.85rem 1.05rem;
+      border-radius: 14px;
+      background: var(--infaq-bg);
+      border: 1px solid var(--infaq-border);
+      text-align: left;
+    }
+    .pwa-infaq-qr-frame {
+      flex: 0 0 auto;
+      background: #ffffff !important;
+      padding: 7px;
+      border-radius: 12px;
+      border: 1px solid rgba(15, 23, 42, 0.14);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.14);
+      line-height: 0;
+    }
+    .pwa-infaq-qr-img {
+      display: block;
+      width: 128px;
+      height: auto;
+      border-radius: 6px;
+      object-fit: contain;
+      filter: none !important;
+      opacity: 1 !important;
+    }
+    .pwa-infaq-copy {
+      display: flex;
+      flex-direction: column;
+      gap: 0.32rem;
+    }
+    .pwa-infaq-cta {
+      margin: 0;
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--infaq-cta);
+      line-height: 1.38;
+    }
+    .pwa-infaq-thanks {
+      margin: 0;
+      font-size: 0.86rem;
+      font-style: italic;
+      color: var(--infaq-thanks);
+    }
+    .pwa-infaq-pill {
+      display: inline-block;
+      align-self: flex-start;
+      white-space: nowrap;
+      margin-top: 0.22rem;
+      padding: 0.2rem 0.62rem;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      color: var(--infaq-pill-color);
+      background: var(--infaq-pill-bg);
+      border: 1px solid var(--infaq-pill-border);
+    }
+    .pwa-credit-standalone {
+      margin: 1.8rem auto 0;
+      padding: 1rem 1.25rem;
+      border-radius: 14px;
+      border: 1px solid rgba(148, 106, 24, 0.24);
+      background: rgba(255, 255, 255, 0.78);
+      text-align: center;
+      font-size: 0.86rem;
+      color: #4b5750;
+    }
+    [data-theme="dark"] .pwa-credit-standalone,
+    body.dark .pwa-credit-standalone {
+      border-color: rgba(240, 201, 101, 0.28);
+      background: rgba(20, 28, 24, 0.82);
+      color: #d3bfa9;
+    }
+    .pwa-credit-standalone .pwa-credit-line {
+      margin: 0;
+    }
+    .pwa-credit-standalone .pwa-credit-line strong {
+      color: #8d6110;
+    }
+    [data-theme="dark"] .pwa-credit-standalone .pwa-credit-line strong,
+    body.dark .pwa-credit-standalone .pwa-credit-line strong {
+      color: #f0c965;
+    }
+    @media (max-width: 560px) {
+      .pwa-infaq-card {
+        flex-direction: column;
+        text-align: center;
+        padding: 0.95rem 0.85rem;
+      }
+      .pwa-infaq-pill {
+        align-self: center;
+      }
+    }
+    @media print {
+      .pwa-infaq-wrap,
+      .pwa-credit-standalone {
+        display: none !important;
+      }
+    }
+  </style>
 </head>
 <body>
   <a href="#main-content" class="skip-link visually-hidden">Langkau ke kandungan utama</a>
@@ -644,20 +787,22 @@
   </main>
 
   <footer class="app-footer">
-    <div class="footer-inner footer-inner-grid">
-      <div class="footer-info">
+    <div class="footer-inner">
         <p><strong>Al-Wasaṭiyyah fī al-Qur’ān al-Karīm (الْوَسَطِيَّةُ فِي الْقُرْآنِ الْكَرِيمِ)</strong> · Karya Dr. ‘Alī Muḥammad al-Ṣallābī</p>
         <p class="footer-credit">Suntingan dan susunan web-PWA oleh: <strong>@Nagieb.SY</strong> · Edisi Dwibahasa Arab-Melayu (Mu’assasah Iqra’, Kaherah · 1428 H / 2007 M)</p>
-      </div>
-      <aside class="footer-qr-card" aria-label="Kod QR DuitNow Maybank (Test-Run)">
-        <div class="footer-qr-frame">
-          <img src="./images/qr-maybank-test.png" alt="Kod QR DuitNow Maybank untuk Test-Run" width="152" height="152" class="footer-qr-img" loading="lazy" />
+      
+      <div class="pwa-infaq-wrap">
+          <div class="pwa-infaq-card">
+            <div class="pwa-infaq-qr-frame">
+              <img src="./images/qr-infaq-duitnow.jpg" alt="Kod QR DuitNow — Infaq &amp; Menyumbang Untuk Pembangunan Web" width="128" height="136" class="pwa-infaq-qr-img" loading="lazy" />
+            </div>
+            <div class="pwa-infaq-copy">
+              <p class="pwa-infaq-cta">“Infaq &amp; Menyumbang Untuk Pembangunan Web”</p>
+              <p class="pwa-infaq-thanks">JazakumulLahu khairan.</p>
+              <span class="pwa-infaq-pill">Malaysia National QR · DuitNow</span>
+            </div>
+          </div>
         </div>
-        <div class="footer-qr-meta">
-          <span class="footer-qr-badge">Test-Run · DuitNow QR</span>
-          <p class="footer-qr-caption">Imbas kod QR DuitNow (MAE / Bank / e-Dompet) untuk uji cuba</p>
-        </div>
-      </aside>
     </div>
   </footer>
 
