@@ -179,7 +179,7 @@ window.WASATIAH_SALABIY_DATA = {
     "title": "Sumbangan Al-Wasaṭiyyah fī al-Qur’ān al-Karīm kepada Ummah Fadhilah (UM), Kuasa Nasional (KN) & Peradaban Baru Islam (PBI)",
     "subtitle": "Pemetaan Strategik Tiga Juzuk Induk (512 Halaman)",
     "positioning": {
-      "heading": "Kedudukan Kitab dalam Pembinaan Ummah Pertengahan Berteraskan al-Quran",
+      "heading": "Kedudukan Buku dalam Pembinaan Ummah Pertengahan Berteraskan al-Quran",
       "paragraphs": [
         "*Al-Wasaṭiyyah fī al-Qur’ān al-Karīm* membina landasan tafsir, akidah, ibadah, akhlak dan syariat yang seimbang bagi menyelamatkan umat daripada dua kutub ekstrem: *al-ghuluw* (melampau batas dan mengkafirkan) serta *al-tafrīṭ* (kecuaian dan pencairan agama).",
         "Karya ini melengkapkan wacana peradaban dengan membuktikan bahawa kesatuan, keadilan sejagat dan kesejahteraan sosial hanya tercapai apabila umat kembali kepada manhaj *Ummatan Wasaṭā*."
@@ -218,7 +218,14 @@ window.WASATIAH_SALABIY_DATA = {
       "Berpaut pada al-Ṣirāṭ al-Mustaqīm bebas daripada ghuluw dan jafā’.",
       "Mengaplikasikan enam ciri wasatiah: Khairiyyah, Adil, Yusr, Hikmah, Istiqamah dan Bainiyyah.",
       "Menjadikan akidah, ibadah, akhlak dan tasyri‘ satu kesatuan hidup yang seimbang."
-    ]
+    ],
+    "wasatiyyah": {
+      "heading": "Sumbangan Buku kepada Konsep Wasaṭiyyah",
+      "paragraphs": [
+        "Dalam wacana keilmuan Islam kontemporari, buku *Al-Wasaṭiyyah fī al-Qur’ān al-Karīm* karya Dr. ‘Alī Muḥammad Muḥammad al-Ṣallābī memberi sumbangan asas yang sangat kukuh dengan membumikan konsep *wasaṭiyyah* secara langsung kepada wahyu al-Quran al-Karim dan manhaj generasi salaf. Pengarang menggabungkan analisis bahasa, huraian tafsir, dan enam ciri teras — *khairiyyah* (kebaikan), *‘adl* (keadilan), *yusr* (kemudahan), *ḥikmah* (kebijaksanaan), *istiqāmah* (keteguhan), dan *bainiyyah* (keseimbangan) — sekali gus membuktikan bahawa *wasaṭiyyah* ialah teras jalan lurus (*al-Ṣirāṭ al-Mustaqīm*) dan identiti hakiki *Ummatan Wasaṭā*.",
+        "Lebih penting lagi, karya ini tidak berhenti pada teori semata-mata, tetapi menyusun peta aplikasi *wasaṭiyyah* dalam kesatuan akidah Ahli Sunnah wal Jamaah, keseimbangan ibadah dan tazkiyah jiwa, keutuhan akhlak, serta keadilan syariat kekeluargaan dan kemasyarakatan. Dengan menolak kedua-dua penyimpangan ekstrem (*al-ghuluw*/*al-ifrāṭ*) dan sikap cuai (*al-tafrīṭ*/*al-jafā’*), buku ini menyediakan asas Qurani yang padu bagi membina Ummah Fadhilah, mengukuhkan Kuasa Nasional, dan menjayakan Peradaban Baru Islam."
+      ]
+    }
   },
   "chapters": [
     {

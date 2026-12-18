@@ -1218,6 +1218,11 @@
           ${p.actionKeys.map(k => `<li>${formatRichSnippet(k)}</li>`).join('')}
         </ul>
       </div>
+      ${p.wasatiyyah ? `
+      <div class="peradaban-intro-card" style="margin-top:0.9rem;border-left:4px solid var(--gold-bright);">
+        <h3 style="margin:0 0 0.35rem; font-size:1rem; color:var(--primary);">${escHtml(p.wasatiyyah.heading)}</h3>
+        ${p.wasatiyyah.paragraphs.map(para => `<p>${formatRichSnippet(para)}</p>`).join('')}
+      </div>` : ''}
       <div class="doc-download-row" style="margin-top:0.25rem;">
         <a href="./Gagasan_Ummah_Fadhilah_Kuasa_Nasional_dan_PBI.pdf" target="_blank" rel="noopener" class="doc-pill-btn gold">
           ${svgIcon('i-file', 'ic ic-sm')}
